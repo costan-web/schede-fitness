@@ -469,7 +469,7 @@ small.comp{color:var(--accent);font-weight:600}
 <div class="panel" id="panel" hidden role="dialog" aria-modal="true" aria-label="Impostazioni e andamento">
   <div class="pn">
     <div class="pn-top"><h2>Impostazioni e andamento</h2><button class="btn primary" id="pn-close" type="button">✕ Chiudi</button></div>
-    <p class="ver" id="app-ver">Versione 1.66 · in produzione dal 08/12/2026 · <span id="mem-pn"></span></p>
+    <p class="ver" id="app-ver">Versione 1.67 · in produzione dal 08/12/2026 · <span id="mem-pn"></span></p>
     <div class="pn-tabs" role="tablist">
       <button class="tab" role="tab" data-tab="trend" aria-pressed="true">Andamento</button>
       <button class="tab" role="tab" data-tab="next" aria-pressed="false">Prossimi allenamenti</button>
@@ -482,7 +482,7 @@ small.comp{color:var(--accent);font-weight:600}
     <div class="pn-pane" data-pane="ext" hidden><div id="ext-body"></div></div>
     <div class="pn-pane settings" data-pane="set" hidden><div id="settings-body"></div></div>
     <div class="pn-pane" data-pane="guide" hidden>
-    <p class="ver">Schede Sala Fitness · versione 1.66 · in produzione dal 08/12/2026. Foto: <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">free-exercise-db</a> (pubblico dominio); dove la foto usa un attrezzo diverso dal tuo, la scheda indica come adattarlo. L’app si mette a schermo intero (senza le barre del browser e di Claude) al primo tocco sulla pagina, se il browser lo consente; il pulsante ✕ accanto a ⚙ serve per uscire, e ⛶ per rientrare. Il simbolo ☀ accanto a ⚙ indica lo schermo tenuto acceso, ☾ che non lo è ancora (tocca la pagina). Il numero dopo il punto sale a ogni pubblicazione; le modifiche sono descritte nel registro della Documentazione.</p>
+    <p class="ver">Schede Sala Fitness · versione 1.67 · in produzione dal 08/12/2026. Foto: <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">free-exercise-db</a> (pubblico dominio); dove la foto usa un attrezzo diverso dal tuo, la scheda indica come adattarlo. L’app si mette a schermo intero (senza le barre del browser e di Claude) al primo tocco sulla pagina, se il browser lo consente; il pulsante ✕ accanto a ⚙ serve per uscire, e ⛶ per rientrare. Nell’app installata, per chiuderla usa il gesto Indietro dalla pagina iniziale (l’icona ⏻ lo ricorda: Android non permette a un’app web di chiudersi da sola). Il simbolo ☀ accanto a ⚙ indica lo schermo tenuto acceso, ☾ che non lo è ancora (tocca la pagina). Il numero dopo il punto sale a ogni pubblicazione; le modifiche sono descritte nel registro della Documentazione.</p>
     <details class="guide" id="guide">
       <summary>Istruzioni</summary>
       <h4>Scegliere l’allenamento</h4>
@@ -695,6 +695,7 @@ window.addEventListener('error', ev => diagErr('errore pagina', ev.error || ev.m
    "avvio pagina"). Ora ogni finestra aperta aggiunge un passo alla cronologia del browser:
    - Indietro chiude la scheda di dettaglio o il pannello;
    - durante la seduta Indietro non esce: avvisa di usare Chiudi.
+   v1.67 — ⏻: niente conferma, solo l'indicazione di chiudere con il gesto Indietro (Android non permette altro).
    v1.66 — Pagina iniziale: scelta della seduta in schede separate (Dove, Set, Durata e livello, Riscaldamento).
    v1.65 — Chiudi l'app: piccolo pulsante ⏻ a destra dell'icona dello schermo, con conferma.
    v1.64 — App installata: pulsante «Chiudi l'app» sotto ⚙ Impostazioni e andamento.
@@ -764,7 +765,7 @@ window.addEventListener('popstate', () => {
 
 window.addEventListener('unhandledrejection', ev => diagErr('promessa rifiutata', ev.reason));
 /* Versione dell'app: "1.N", con N = numero progressivo della pubblicazione; data = messa in produzione */
-const APP_VERSION = '1.66', APP_RELEASE = '2026-12-08';
+const APP_VERSION = '1.67', APP_RELEASE = '2026-12-08';
 /* v1.63 — APP INSTALLABILE (PWA). La stessa pagina gira su claude.ai e come app installata dal sito
    GitHub Pages (riconosciuta dal manifest nel <head>). Nell'app installata: niente account Claude
    (dati nel telefono, con backup in Impostazioni), funzionamento offline con il service worker sw.js,
@@ -4135,17 +4136,18 @@ window.addEventListener('pagehide', ev => diag('info', 'pagina chiusa o ricarica
 })();
 /* v1.64 — CHIUDI L'APP (solo nell'app installata). Salva i dati e chiede al telefono di chiudere la finestra;
    se il sistema non lo consente (dipende dal telefono), avvisa di usare il tasto Home o le app recenti.
-   v1.65: piccolo pulsante ⏻ a destra dell'icona dello schermo, con conferma (niente chiusure involontarie). */
+   v1.65: piccolo pulsante ⏻ a destra dell'icona dello schermo.
+   v1.67: senza conferma; mostra solo come chiudere (gesto Indietro dalla pagina iniziale). */
 (function () {
   const b = document.getElementById('app-close');
   if (!b || !IS_APP) return;
   b.hidden = false;
+  // v1.67: Android non lascia chiudere un'app web dal codice; si prova in silenzio e, se resta aperta, una sola indicazione
   b.onclick = () => {
-    if (!confirm('Chiudere l’app? I dati sono salvati.')) return;
     try { saveHist(); } catch (e) {}
     diag('info', 'chiusura app', {});
-    window.close();
-    setTimeout(() => toast('Il telefono non permette all’app di chiudersi da sola: usa il tasto Home o le app recenti. I dati sono salvati.'), 400);
+    try { window.close(); } catch (e) {}
+    setTimeout(() => toast('Per chiudere l’app usa il gesto Indietro dalla pagina iniziale.'), 300);
   };
 })();
 const Panel = {
