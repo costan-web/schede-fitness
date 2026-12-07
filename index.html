@@ -417,6 +417,7 @@ small.comp{color:var(--accent);font-weight:600}
     <!-- v1.57: pagina iniziale essenziale; versione, memoria e crediti sono in ⚙ (Guida e intestazione del pannello) -->
     <h1>Schede Sala Fitness</h1>
     <div class="hd-row"><button class="btn" id="pn-open" type="button">⚙ Impostazioni e andamento</button><span class="wake" id="wake" data-on="0" role="img" aria-label="Schermo">☾</span><button class="btn" id="fs-btn" type="button" hidden title="Schermo intero: nasconde le barre del browser e di Claude">⛶</button></div>
+    <div class="hd-row" id="close-row" hidden><button class="btn" id="app-close" type="button">⏻ Chiudi l'app</button></div>
   </header>
 
   <section aria-label="Scelta dell'allenamento">
@@ -459,7 +460,7 @@ small.comp{color:var(--accent);font-weight:600}
 <div class="panel" id="panel" hidden role="dialog" aria-modal="true" aria-label="Impostazioni e andamento">
   <div class="pn">
     <div class="pn-top"><h2>Impostazioni e andamento</h2><button class="btn primary" id="pn-close" type="button">✕ Chiudi</button></div>
-    <p class="ver" id="app-ver">Versione 1.63 · in produzione dal 08/12/2026 · <span id="mem-pn"></span></p>
+    <p class="ver" id="app-ver">Versione 1.64 · in produzione dal 08/12/2026 · <span id="mem-pn"></span></p>
     <div class="pn-tabs" role="tablist">
       <button class="tab" role="tab" data-tab="trend" aria-pressed="true">Andamento</button>
       <button class="tab" role="tab" data-tab="next" aria-pressed="false">Prossimi allenamenti</button>
@@ -472,7 +473,7 @@ small.comp{color:var(--accent);font-weight:600}
     <div class="pn-pane" data-pane="ext" hidden><div id="ext-body"></div></div>
     <div class="pn-pane settings" data-pane="set" hidden><div id="settings-body"></div></div>
     <div class="pn-pane" data-pane="guide" hidden>
-    <p class="ver">Schede Sala Fitness · versione 1.63 · in produzione dal 08/12/2026. Foto: <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">free-exercise-db</a> (pubblico dominio); dove la foto usa un attrezzo diverso dal tuo, la scheda indica come adattarlo. L’app si mette a schermo intero (senza le barre del browser e di Claude) al primo tocco sulla pagina, se il browser lo consente; il pulsante ✕ accanto a ⚙ serve per uscire, e ⛶ per rientrare. Il simbolo ☀ accanto a ⚙ indica lo schermo tenuto acceso, ☾ che non lo è ancora (tocca la pagina). Il numero dopo il punto sale a ogni pubblicazione; le modifiche sono descritte nel registro della Documentazione.</p>
+    <p class="ver">Schede Sala Fitness · versione 1.64 · in produzione dal 08/12/2026. Foto: <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">free-exercise-db</a> (pubblico dominio); dove la foto usa un attrezzo diverso dal tuo, la scheda indica come adattarlo. L’app si mette a schermo intero (senza le barre del browser e di Claude) al primo tocco sulla pagina, se il browser lo consente; il pulsante ✕ accanto a ⚙ serve per uscire, e ⛶ per rientrare. Il simbolo ☀ accanto a ⚙ indica lo schermo tenuto acceso, ☾ che non lo è ancora (tocca la pagina). Il numero dopo il punto sale a ogni pubblicazione; le modifiche sono descritte nel registro della Documentazione.</p>
     <details class="guide" id="guide">
       <summary>Istruzioni</summary>
       <h4>Scegliere l’allenamento</h4>
@@ -685,6 +686,7 @@ window.addEventListener('error', ev => diagErr('errore pagina', ev.error || ev.m
    "avvio pagina"). Ora ogni finestra aperta aggiunge un passo alla cronologia del browser:
    - Indietro chiude la scheda di dettaglio o il pannello;
    - durante la seduta Indietro non esce: avvisa di usare Chiudi.
+   v1.64 — App installata: pulsante «Chiudi l'app» sotto ⚙ Impostazioni e andamento.
    v1.63 — Versione installabile (PWA) su GitHub Pages: manifest, service worker, download standard del backup.
    v1.62 — Schermo intero automatico al rilascio del tocco (touchend/click): su Android pointerdown non basta.
    v1.61 — Schermo intero predefinito: richiesto al primo tocco sulla pagina; il pulsante ✕ serve per uscire.
@@ -751,7 +753,7 @@ window.addEventListener('popstate', () => {
 
 window.addEventListener('unhandledrejection', ev => diagErr('promessa rifiutata', ev.reason));
 /* Versione dell'app: "1.N", con N = numero progressivo della pubblicazione; data = messa in produzione */
-const APP_VERSION = '1.63', APP_RELEASE = '2026-12-08';
+const APP_VERSION = '1.64', APP_RELEASE = '2026-12-08';
 /* v1.63 — APP INSTALLABILE (PWA). La stessa pagina gira su claude.ai e come app installata dal sito
    GitHub Pages (riconosciuta dal manifest nel <head>). Nell'app installata: niente account Claude
    (dati nel telefono, con backup in Impostazioni), funzionamento offline con il service worker sw.js,
@@ -4119,6 +4121,20 @@ window.addEventListener('pagehide', ev => diag('info', 'pagina chiusa o ricarica
     b.setAttribute('aria-label', b.title);
   };
   d.addEventListener('fullscreenchange', upd); d.addEventListener('webkitfullscreenchange', upd);
+})();
+/* v1.64 — CHIUDI L'APP (solo nell'app installata). Salva i dati e chiede al telefono di chiudere la finestra;
+   se il sistema non lo consente (dipende dal telefono), avvisa di usare il tasto Home o le app recenti. */
+(function () {
+  const row = document.getElementById('close-row'), b = document.getElementById('app-close');
+  if (!row || !b || !IS_APP) return;
+  row.hidden = false;
+  b.onclick = () => {
+    if (!Player.el.hidden && !confirm('C’è un allenamento in corso: viene salvato e potrai riprenderlo. Chiudere l’app?')) return;
+    try { saveHist(); } catch (e) {}
+    diag('info', 'chiusura app', {});
+    window.close();
+    setTimeout(() => toast('Il telefono non permette all’app di chiudersi da sola: usa il tasto Home o le app recenti. I dati sono salvati.'), 400);
+  };
 })();
 const Panel = {
   el: document.getElementById('panel'), tab: 'trend',
