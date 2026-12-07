@@ -54,6 +54,10 @@ small.prog{color:var(--ok);font-weight:700;white-space:nowrap}
 .dt-safe h3{color:var(--danger)}
 /* --- Scelta set e durata --- */
 .pick{display:grid;gap:10px}
+.pk-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px 12px;display:grid;gap:8px}
+.pk-h{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pk-card .row .label{display:none}
+.pk-card #wgaps::before{content:"pausa tra i movimenti";font-size:.78rem;color:var(--muted);flex-basis:100%}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row .label{min-width:64px}
 .chip{font:600 .92rem var(--f-body);padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
@@ -422,15 +426,20 @@ small.comp{color:var(--accent);font-weight:600}
 
   <section aria-label="Scelta dell'allenamento">
     <div class="resume" id="resume" hidden role="region" aria-label="Allenamento interrotto"></div>
+    <!-- v1.66: scelta della seduta in schede separate (Dove · Set · Durata e livello · Riscaldamento) -->
     <div class="pick">
-      <div class="row" id="modes"><span class="label">Dove</span>
+      <div class="pk-card"><div class="pk-h"><span aria-hidden="true">📍</span> Dove</div>
+        <div class="row" id="modes"><span class="label">Dove</span>
         <button class="chip" id="m-sala" data-m="sala">Sala fitness</button>
-        <button class="chip" id="m-libero" data-m="libero">Corpo libero</button></div>
-      <div class="row" id="groups"><span class="label">Set</span></div>
-      <div class="row" id="durs"><span class="label">Durata</span></div>
-      <div class="row" id="lvls"><span class="label">Livello</span></div>
-      <div class="row" id="warms"><span class="label">Riscald.</span></div>
-      <div class="row" id="wgaps"><span class="label">Preparaz.</span></div>
+        <button class="chip" id="m-libero" data-m="libero">Corpo libero</button></div></div>
+      <div class="pk-card"><div class="pk-h"><span aria-hidden="true">🎯</span> Set</div>
+        <div class="row" id="groups"><span class="label">Set</span></div></div>
+      <div class="pk-card"><div class="pk-h"><span aria-hidden="true">⏱</span> Durata e livello</div>
+        <div class="row" id="durs"><span class="label">Durata</span></div>
+        <div class="row" id="lvls"><span class="label">Livello</span></div></div>
+      <div class="pk-card"><div class="pk-h"><span aria-hidden="true">🔥</span> Riscaldamento</div>
+        <div class="row" id="warms"><span class="label">Riscald.</span></div>
+        <div class="row" id="wgaps"><span class="label">Preparaz.</span></div></div>
     </div>
     <div class="routine" id="routine"></div>
   </section>
@@ -460,7 +469,7 @@ small.comp{color:var(--accent);font-weight:600}
 <div class="panel" id="panel" hidden role="dialog" aria-modal="true" aria-label="Impostazioni e andamento">
   <div class="pn">
     <div class="pn-top"><h2>Impostazioni e andamento</h2><button class="btn primary" id="pn-close" type="button">✕ Chiudi</button></div>
-    <p class="ver" id="app-ver">Versione 1.65 · in produzione dal 08/12/2026 · <span id="mem-pn"></span></p>
+    <p class="ver" id="app-ver">Versione 1.66 · in produzione dal 08/12/2026 · <span id="mem-pn"></span></p>
     <div class="pn-tabs" role="tablist">
       <button class="tab" role="tab" data-tab="trend" aria-pressed="true">Andamento</button>
       <button class="tab" role="tab" data-tab="next" aria-pressed="false">Prossimi allenamenti</button>
@@ -473,7 +482,7 @@ small.comp{color:var(--accent);font-weight:600}
     <div class="pn-pane" data-pane="ext" hidden><div id="ext-body"></div></div>
     <div class="pn-pane settings" data-pane="set" hidden><div id="settings-body"></div></div>
     <div class="pn-pane" data-pane="guide" hidden>
-    <p class="ver">Schede Sala Fitness · versione 1.65 · in produzione dal 08/12/2026. Foto: <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">free-exercise-db</a> (pubblico dominio); dove la foto usa un attrezzo diverso dal tuo, la scheda indica come adattarlo. L’app si mette a schermo intero (senza le barre del browser e di Claude) al primo tocco sulla pagina, se il browser lo consente; il pulsante ✕ accanto a ⚙ serve per uscire, e ⛶ per rientrare. Il simbolo ☀ accanto a ⚙ indica lo schermo tenuto acceso, ☾ che non lo è ancora (tocca la pagina). Il numero dopo il punto sale a ogni pubblicazione; le modifiche sono descritte nel registro della Documentazione.</p>
+    <p class="ver">Schede Sala Fitness · versione 1.66 · in produzione dal 08/12/2026. Foto: <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">free-exercise-db</a> (pubblico dominio); dove la foto usa un attrezzo diverso dal tuo, la scheda indica come adattarlo. L’app si mette a schermo intero (senza le barre del browser e di Claude) al primo tocco sulla pagina, se il browser lo consente; il pulsante ✕ accanto a ⚙ serve per uscire, e ⛶ per rientrare. Il simbolo ☀ accanto a ⚙ indica lo schermo tenuto acceso, ☾ che non lo è ancora (tocca la pagina). Il numero dopo il punto sale a ogni pubblicazione; le modifiche sono descritte nel registro della Documentazione.</p>
     <details class="guide" id="guide">
       <summary>Istruzioni</summary>
       <h4>Scegliere l’allenamento</h4>
@@ -686,6 +695,7 @@ window.addEventListener('error', ev => diagErr('errore pagina', ev.error || ev.m
    "avvio pagina"). Ora ogni finestra aperta aggiunge un passo alla cronologia del browser:
    - Indietro chiude la scheda di dettaglio o il pannello;
    - durante la seduta Indietro non esce: avvisa di usare Chiudi.
+   v1.66 — Pagina iniziale: scelta della seduta in schede separate (Dove, Set, Durata e livello, Riscaldamento).
    v1.65 — Chiudi l'app: piccolo pulsante ⏻ a destra dell'icona dello schermo, con conferma.
    v1.64 — App installata: pulsante «Chiudi l'app» sotto ⚙ Impostazioni e andamento.
    v1.63 — Versione installabile (PWA) su GitHub Pages: manifest, service worker, download standard del backup.
@@ -754,7 +764,7 @@ window.addEventListener('popstate', () => {
 
 window.addEventListener('unhandledrejection', ev => diagErr('promessa rifiutata', ev.reason));
 /* Versione dell'app: "1.N", con N = numero progressivo della pubblicazione; data = messa in produzione */
-const APP_VERSION = '1.65', APP_RELEASE = '2026-12-08';
+const APP_VERSION = '1.66', APP_RELEASE = '2026-12-08';
 /* v1.63 — APP INSTALLABILE (PWA). La stessa pagina gira su claude.ai e come app installata dal sito
    GitHub Pages (riconosciuta dal manifest nel <head>). Nell'app installata: niente account Claude
    (dati nel telefono, con backup in Impostazioni), funzionamento offline con il service worker sw.js,
