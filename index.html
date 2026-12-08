@@ -1,4 +1,4 @@
-<!doctype html><html><head><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1F6F8B"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1F6F8B"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><script src="supabase.js"></script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Schede Sala Fitness</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
@@ -53,6 +53,11 @@ small.prog{color:var(--ok);font-weight:700;white-space:nowrap}
 .ai.sem-rosso{border-left-color:var(--danger)}
 .dt-safe h3{color:var(--danger)}
 /* --- Scelta set e durata --- */
+#login{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;padding:20px;overflow:auto}
+.lg-box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;width:calc(100% - 24px);max-width:380px;box-sizing:border-box;display:grid;gap:12px}
+.lg-box h1{font-size:1.6rem;margin:0}.lg-box label{display:grid;gap:4px;font-weight:600;font-size:.9rem}
+.lg-box input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.lg-err{color:#C0392B;font-weight:600;margin:0}
 .pick{display:grid;gap:10px}
 .pk-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px 12px;display:grid;gap:8px}
 .pk-h{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
@@ -469,7 +474,7 @@ small.comp{color:var(--accent);font-weight:600}
 <div class="panel" id="panel" hidden role="dialog" aria-modal="true" aria-label="Impostazioni e andamento">
   <div class="pn">
     <div class="pn-top"><h2>Impostazioni e andamento</h2><button class="btn primary" id="pn-close" type="button">✕ Chiudi</button></div>
-    <p class="ver" id="app-ver">Versione 1.67 · in produzione dal 08/12/2026 · <span id="mem-pn"></span></p>
+    <p class="ver" id="app-ver">Versione 1.68 · in produzione dal 08/12/2026 · <span id="mem-pn"></span></p>
     <div class="pn-tabs" role="tablist">
       <button class="tab" role="tab" data-tab="trend" aria-pressed="true">Andamento</button>
       <button class="tab" role="tab" data-tab="next" aria-pressed="false">Prossimi allenamenti</button>
@@ -482,7 +487,7 @@ small.comp{color:var(--accent);font-weight:600}
     <div class="pn-pane" data-pane="ext" hidden><div id="ext-body"></div></div>
     <div class="pn-pane settings" data-pane="set" hidden><div id="settings-body"></div></div>
     <div class="pn-pane" data-pane="guide" hidden>
-    <p class="ver">Schede Sala Fitness · versione 1.67 · in produzione dal 08/12/2026. Foto: <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">free-exercise-db</a> (pubblico dominio); dove la foto usa un attrezzo diverso dal tuo, la scheda indica come adattarlo. L’app si mette a schermo intero (senza le barre del browser e di Claude) al primo tocco sulla pagina, se il browser lo consente; il pulsante ✕ accanto a ⚙ serve per uscire, e ⛶ per rientrare. Nell’app installata, per chiuderla usa il gesto Indietro dalla pagina iniziale (l’icona ⏻ lo ricorda: Android non permette a un’app web di chiudersi da sola). Il simbolo ☀ accanto a ⚙ indica lo schermo tenuto acceso, ☾ che non lo è ancora (tocca la pagina). Il numero dopo il punto sale a ogni pubblicazione; le modifiche sono descritte nel registro della Documentazione.</p>
+    <p class="ver">Schede Sala Fitness · versione 1.68 · in produzione dal 08/12/2026. Foto: <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">free-exercise-db</a> (pubblico dominio); dove la foto usa un attrezzo diverso dal tuo, la scheda indica come adattarlo. L’app si mette a schermo intero (senza le barre del browser e di Claude) al primo tocco sulla pagina, se il browser lo consente; il pulsante ✕ accanto a ⚙ serve per uscire, e ⛶ per rientrare. Nell’app installata, per chiuderla usa il gesto Indietro dalla pagina iniziale (l’icona ⏻ lo ricorda: Android non permette a un’app web di chiudersi da sola). Il simbolo ☀ accanto a ⚙ indica lo schermo tenuto acceso, ☾ che non lo è ancora (tocca la pagina). Il numero dopo il punto sale a ogni pubblicazione; le modifiche sono descritte nel registro della Documentazione.</p>
     <details class="guide" id="guide">
       <summary>Istruzioni</summary>
       <h4>Scegliere l’allenamento</h4>
@@ -695,6 +700,7 @@ window.addEventListener('error', ev => diagErr('errore pagina', ev.error || ev.m
    "avvio pagina"). Ora ogni finestra aperta aggiunge un passo alla cronologia del browser:
    - Indietro chiude la scheda di dettaglio o il pannello;
    - durante la seduta Indietro non esce: avvisa di usare Chiudi.
+   v1.68 — App installata: accesso con email e password (Supabase), dati per utente sincronizzati tra dispositivi.
    v1.67 — ⏻: niente conferma, solo l'indicazione di chiudere con il gesto Indietro (Android non permette altro).
    v1.66 — Pagina iniziale: scelta della seduta in schede separate (Dove, Set, Durata e livello, Riscaldamento).
    v1.65 — Chiudi l'app: piccolo pulsante ⏻ a destra dell'icona dello schermo, con conferma.
@@ -765,7 +771,7 @@ window.addEventListener('popstate', () => {
 
 window.addEventListener('unhandledrejection', ev => diagErr('promessa rifiutata', ev.reason));
 /* Versione dell'app: "1.N", con N = numero progressivo della pubblicazione; data = messa in produzione */
-const APP_VERSION = '1.67', APP_RELEASE = '2026-12-08';
+const APP_VERSION = '1.68', APP_RELEASE = '2026-12-08';
 /* v1.63 — APP INSTALLABILE (PWA). La stessa pagina gira su claude.ai e come app installata dal sito
    GitHub Pages (riconosciuta dal manifest nel <head>). Nell'app installata: niente account Claude
    (dati nel telefono, con backup in Impostazioni), funzionamento offline con il service worker sw.js,
@@ -2275,8 +2281,123 @@ function logSession(g, d, ids, extra) {
   saveHist();
   return ses;
 }
+/* =========================================================
+   v1.68 — ACCESSO CON UTENTE E PASSWORD (solo app installata)
+   L'app installata (GitHub Pages) usa Supabase: login con email e password,
+   dati di ogni utente nella tabella app_state (una riga per utente, protetta
+   da Row Level Security: ognuno legge e scrive solo la propria riga).
+   Le registrazioni libere sono chiuse: gli utenti li crea l'amministratore.
+   URL e chiave pubblica (anon) possono stare nel codice: senza login non
+   danno accesso a nessun dato. Su claude.ai non cambia nulla (account Claude).
+   ========================================================= */
+const SB_URL = 'https://hzrsldavtbutvhetddnh.supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh6cnNsZGF2dGJ1dHZoZXRkZG5oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2ODE2MzUsImV4cCI6MjExMjI1NzYzNX0.TZcAz6Sa6y4B3K4qUtLarj2ron9gptF5kGEPXSHh46g';
+const SB = IS_APP && window.supabase && window.supabase.createClient
+  ? window.supabase.createClient(SB_URL, SB_KEY, { auth:{ persistSession:true, autoRefreshToken:true, storageKey:'gym-auth' } }) : null;
+let sbUser = null;
+// stessa interfaccia dei documenti di claude.ai (get / set / delete) su una colonna della riga dell'utente
+function sbDoc(col) {
+  return {
+    async get() {
+      const { data, error } = await SB.from('app_state').select(col).eq('user_id', sbUser.id).maybeSingle();
+      if (error) throw error;
+      const v = data ? data[col] : null;
+      return { exists:v != null && !(col === 'hist' && !Object.keys(v).length), data:() => v };
+    },
+    async set(v) {
+      const { error } = await SB.from('app_state').upsert({ user_id:sbUser.id, [col]:v, updated_at:new Date().toISOString() });
+      if (error) throw error;
+    },
+    async delete() { return this.set(null); },
+  };
+}
+// schermata di accesso: copre tutta l'app finché non entri
+function loginScreen(msg) {
+  let el = document.getElementById('login');
+  if (!el) { el = document.createElement('div'); el.id = 'login'; document.body.appendChild(el); }
+  el.innerHTML = `<form class="lg-box" autocomplete="on">
+      <h1>Schede Sala Fitness</h1>
+      <p class="hint">Accedi con l’email e la password che ti ha dato l’amministratore.</p>
+      <label>Email<input id="lg-mail" type="email" autocomplete="username" required inputmode="email"></label>
+      <label>Password<input id="lg-pw" type="password" autocomplete="current-password" required></label>
+      <p class="lg-err" id="lg-err" ${msg ? '' : 'hidden'}>${msg ? esc(msg) : ''}</p>
+      <button class="start" type="submit" id="lg-go">Accedi</button>
+      <p class="hint">Password dimenticata? Chiedila all’amministratore.</p></form>`;
+  el.hidden = false; document.body.style.overflow = 'hidden';
+  const f = el.querySelector('form'), err = el.querySelector('#lg-err'), go = el.querySelector('#lg-go');
+  f.onsubmit = async ev => {
+    ev.preventDefault();
+    if (!navigator.onLine) { err.hidden = false; err.textContent = 'Serve la connessione per accedere.'; return; }
+    go.disabled = true; go.textContent = 'Accesso…'; err.hidden = true;
+    const { data, error } = await SB.auth.signInWithPassword({ email:el.querySelector('#lg-mail').value.trim(), password:el.querySelector('#lg-pw').value });
+    go.disabled = false; go.textContent = 'Accedi';
+    if (error || !data || !data.user) { err.hidden = false; err.textContent = /invalid/i.test(error && error.message || '') ? 'Email o password non corrette.' : 'Accesso non riuscito: ' + (error ? error.message : 'riprova.'); return; }
+    el.hidden = true; document.body.style.overflow = '';
+    diag('info', 'accesso', {});
+    connectSupabase(data.user);
+  };
+}
+async function authGate() {
+  const { data } = await SB.auth.getSession();   // la sessione salvata vale anche senza rete
+  if (data && data.session && data.session.user) return connectSupabase(data.session.user);
+  loginScreen();
+}
+async function connectSupabase(user) {
+  sbUser = user;
+  // un altro utente sullo stesso telefono: i dati locali del precedente non si mescolano
+  try {
+    const prev = localStorage.getItem('gym-uid');
+    if (prev && prev !== user.id) { hist = { last:{}, sessions:[], prefs:hist.prefs }; localStorage.removeItem('gym-hist'); localStorage.removeItem(LIVE_KEY); }
+    localStorage.setItem('gym-uid', user.id);
+  } catch (e) {}
+  histRef = sbDoc('hist'); liveRef = sbDoc('live');
+  try {
+    const snap = await histRef.get();
+    const remote = snap.exists ? JSON.parse(JSON.stringify(snap.data())) : { last:{}, sessions:[] };
+    const merged = correggiStorico(mergeHist(hist, remote));
+    const changed = JSON.stringify(merged) !== JSON.stringify(remote);
+    hist = merged; memMode = 'account';
+    diag('info', 'account collegato (Supabase)', { sedute:hist.sessions.length });
+    try { localStorage.setItem('gym-hist', JSON.stringify(hist)); } catch (e) {}
+    if (changed) saveHist();
+    if (Player.el.hidden) { renderPick(true); renderCards(); renderSettings(); }
+    await pullLive();
+  } catch (e) {
+    // senza rete: si lavora sui dati locali; alla prossima apertura con rete si sincronizza
+    diagErr('collegamento account', e); memMode = 'local';
+  }
+  showMem();
+}
+// riconnessione: tornata la rete, si riallinea
+window.addEventListener('online', () => { if (SB && sbUser && memMode !== 'account') connectSupabase(sbUser); });
+async function sbLogout() {
+  try { await SB.auth.signOut(); } catch (e) {}
+  try { ['gym-hist', LIVE_KEY, 'gym-uid'].forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  location.reload();
+}
+function accountHtml() {
+  if (!SB || !sbUser) return '';
+  return `<h3>Account</h3>
+    <p class="hint">Accesso come <b>${esc(sbUser.email || '')}</b>. I dati sono salvati sul tuo account e si sincronizzano su tutti i dispositivi dove accedi.</p>
+    <div class="bk"><button class="btn" type="button" id="acc-pw">Cambia password</button><button class="btn" type="button" id="acc-out">Esci</button></div>
+    <div id="acc-box"></div>`;
+}
+document.addEventListener('click', async ev => {
+  const t = ev.target.closest('#acc-out, #acc-pw, #acc-pw-go'); if (!t) return;
+  const box = document.getElementById('acc-box');
+  if (t.id === 'acc-out') { if (confirm('Uscire dall’account? Su questo telefono i dati verranno tolti (restano sul tuo account).')) sbLogout(); return; }
+  if (t.id === 'acc-pw') { box.innerHTML = `<label class="wt-row">Nuova password (almeno 8 caratteri)<input id="acc-pw1" type="password" autocomplete="new-password"></label><button class="btn primary" type="button" id="acc-pw-go">Salva password</button><p class="hint" id="acc-pw-msg"></p>`; return; }
+  if (t.id === 'acc-pw-go') {
+    const v = document.getElementById('acc-pw1').value, m = document.getElementById('acc-pw-msg');
+    if (v.length < 8) { m.textContent = 'Almeno 8 caratteri.'; return; }
+    const { error } = await SB.auth.updateUser({ password:v });
+    m.textContent = error ? 'Non riuscito: ' + error.message : 'Password cambiata.';
+  }
+});
+
 async function connectMemory() {
   try {
+    if (IS_APP && SB) return authGate();   // v1.68: app installata → accesso con Supabase
     if (!window.claude || !claude.use) return;
     const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
     const uid = user && await user.id();
@@ -2301,7 +2422,7 @@ async function connectMemory() {
 }
 function showMem() {
   const el = document.getElementById('mem') || { }; 
-  const txt = memMode === 'account' ? 'Memoria: salvata sul tuo account' : IS_APP ? 'Memoria: su questo telefono (fai un backup ogni tanto in Impostazioni)' : 'Memoria: solo su questo dispositivo';
+  const txt = memMode === 'account' ? (sbUser ? 'Memoria: account ' + (sbUser.email || '') : 'Memoria: salvata sul tuo account') : IS_APP && sbUser ? 'Memoria: sul telefono, si sincronizza appena c’è rete' : IS_APP ? 'Memoria: su questo telefono (fai un backup ogni tanto in Impostazioni)' : 'Memoria: solo su questo dispositivo';
   el.textContent = memMode === 'account' || IS_APP ? '' : txt;   // v1.63: nell'app installata nessun avviso in pagina iniziale   // v1.57: in pagina iniziale solo se NON è sull'account (avviso)
   const pn = document.getElementById('mem-pn'); if (pn) pn.textContent = txt;
 }
@@ -2888,6 +3009,7 @@ function renderSettings() {
     <div id="painlog"></div>
     <h3>Diagnostica</h3>
     <div id="diagbox"></div>
+    ${accountHtml()}
     <h3>Backup e archivio</h3>
     <div class="bk">
       <button class="btn" id="bk-json">Esporta backup (.json)</button>
