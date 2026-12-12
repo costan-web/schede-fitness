@@ -146,6 +146,11 @@ html,body{overscroll-behavior-y:none}
 .pl h2{font-size:2rem;margin:0}
 .pl-target{font-size:1.05rem;color:var(--muted)}
 .pl-target b{color:var(--ink)}
+.reps-log{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:6px 0;font-size:.9rem}
+.reps-ctl{display:flex;align-items:center;gap:8px}.reps-ctl b{font:700 1.4rem var(--f-display);min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}
+.reps-ctl .mini-btn{min-width:40px;min-height:36px;font-size:1.2rem}
+.str-chart svg{width:100%;height:auto;display:block}.str-chart .pt{fill:var(--accent)}.str-chart .ln{fill:none;stroke:var(--accent);stroke-width:2.5}
+.str-chart text{fill:var(--muted);font:11px var(--f-body)}
 .ss-tag{font-size:.92rem;color:var(--ink);background:var(--accent-soft);border-radius:8px;padding:4px 8px;margin:4px 0}
 .opt-row{display:flex;align-items:flex-end;gap:8px;margin-top:12px}.opt-row label{flex:1;display:grid;gap:4px;font-size:.85rem;font-weight:600}
 .opt-row select{font:500 .95rem var(--f-body);padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
@@ -481,20 +486,22 @@ small.comp{color:var(--accent);font-weight:600}
 <div class="panel" id="panel" hidden role="dialog" aria-modal="true" aria-label="Impostazioni e andamento">
   <div class="pn">
     <div class="pn-top"><h2>Impostazioni e andamento</h2><button class="btn primary" id="pn-close" type="button">✕ Chiudi</button></div>
-    <p class="ver" id="app-ver">Versione 1.70 · in produzione dal 12/12/2026 · <span id="mem-pn"></span></p>
+    <p class="ver" id="app-ver">Versione 1.71 · in produzione dal 12/12/2026 · <span id="mem-pn"></span></p>
     <div class="pn-tabs" role="tablist">
       <button class="tab" role="tab" data-tab="trend" aria-pressed="true">Andamento</button>
       <button class="tab" role="tab" data-tab="next" aria-pressed="false">Prossimi allenamenti</button>
       <button class="tab" role="tab" data-tab="ext" aria-pressed="false">Attività esterne</button>
+      <button class="tab" role="tab" data-tab="meas" aria-pressed="false">Misure</button>
       <button class="tab" role="tab" data-tab="set" aria-pressed="false">Impostazioni</button>
       <button class="tab" role="tab" data-tab="guide" aria-pressed="false">Guida</button>
     </div>
     <div class="pn-pane" data-pane="trend"><div id="trend"></div></div>
     <div class="pn-pane" data-pane="next" hidden><div id="next-body"></div></div>
     <div class="pn-pane" data-pane="ext" hidden><div id="ext-body"></div></div>
+    <div class="pn-pane" data-pane="meas" hidden><div id="meas-body"></div></div>
     <div class="pn-pane settings" data-pane="set" hidden><div id="settings-body"></div></div>
     <div class="pn-pane" data-pane="guide" hidden>
-    <p class="ver">Schede Sala Fitness · versione 1.70 · in produzione dal 12/12/2026. Foto: <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">free-exercise-db</a> (pubblico dominio); dove la foto usa un attrezzo diverso dal tuo, la scheda indica come adattarlo. L’app si mette a schermo intero (senza le barre del browser e di Claude) al primo tocco sulla pagina, se il browser lo consente; il pulsante ✕ accanto a ⚙ serve per uscire, e ⛶ per rientrare. Nell’app installata, per chiuderla usa il gesto Indietro dalla pagina iniziale (l’icona ⏻ lo ricorda: Android non permette a un’app web di chiudersi da sola). Il simbolo ☀ accanto a ⚙ indica lo schermo tenuto acceso, ☾ che non lo è ancora (tocca la pagina). Il numero dopo il punto sale a ogni pubblicazione; le modifiche sono descritte nel registro della Documentazione.</p>
+    <p class="ver">Schede Sala Fitness · versione 1.71 · in produzione dal 12/12/2026. Foto: <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">free-exercise-db</a> (pubblico dominio); dove la foto usa un attrezzo diverso dal tuo, la scheda indica come adattarlo. L’app si mette a schermo intero (senza le barre del browser e di Claude) al primo tocco sulla pagina, se il browser lo consente; il pulsante ✕ accanto a ⚙ serve per uscire, e ⛶ per rientrare. Nell’app installata, per chiuderla usa il gesto Indietro dalla pagina iniziale (l’icona ⏻ lo ricorda: Android non permette a un’app web di chiudersi da sola). Il simbolo ☀ accanto a ⚙ indica lo schermo tenuto acceso, ☾ che non lo è ancora (tocca la pagina). Il numero dopo il punto sale a ogni pubblicazione; le modifiche sono descritte nel registro della Documentazione.</p>
     <details class="guide" id="guide">
       <summary>Istruzioni</summary>
       <h4>Scegliere l’allenamento</h4>
@@ -528,6 +535,12 @@ small.comp{color:var(--accent);font-weight:600}
         <li>Un esercizio conta come fatto quando completi tutte le serie (pause e riposo non contano). A ogni allenamento l’app propone prima quelli mai fatti, poi quelli fatti meno di recente. Nello stesso set non si accumulano esercizi per un solo muscolo: tra i meno recenti, al massimo una quota per ciascun muscolo principale (es. Braccia da 8 esercizi: non più di 3 per avambracci). Gli esercizi aggiunti il 21/11/2026 (avambracci, tibiali, flessori dell’anca, femorali, adduttori, medio gluteo, quadricipiti, trapezi, collo, serrato, lombari, romboidi) entrano nella rotazione in modo graduale.</li>
         <li><b>⇄ Cambia</b> (nel piano o prima di iniziare l’esercizio) lo sostituisce con un equivalente per zona e livello e toglie 1 punto di <b>score</b> a quello sostituito (si parte da 10). Ogni punto perso lo fa proporre più di rado.</li>
         <li><b>Non proporre più</b> esclude un esercizio; lo ritrovi in Impostazioni in “Esercizi esclusi” per riattivarlo.</li>
+      </ul>
+      <h4>Progressi: forza e misure (dalla v1.71)</h4>
+      <ul>
+        <li><b>Ripetizioni</b>: dopo ogni «Serie fatta» l’app registra le ripetizioni proposte (quelle della serie prima, o dell’ultima volta, o il limite alto della scheda). Nella pausa che segue le correggi con <b>−</b> e <b>+</b>; dopo l’ultima serie il selettore è in cima al riposo. Gli esercizi a tempo o a distanza non hanno ripetizioni.</li>
+        <li><b>Forza: 1RM stimato</b> (in Andamento): il carico massimo stimato per una ripetizione, dalla serie migliore di ogni seduta, con la formula di Epley (peso × (1 + ripetizioni ÷ 30)). Serve il peso annotato nel riposo (altrimenti si usa l’ultimo peso noto). Per gli esercizi senza peso conta il numero di ripetizioni. In alto gli esercizi principali fissi; la tabella mostra la variazione rispetto a circa 4 settimane prima.</li>
+        <li><b>Misure</b> (scheda del pannello ⚙): peso, vita, torace, spalle, braccio e coscia, ogni 2–4 settimane; la <b>i</b> spiega come misurare. Dopo 28 giorni dall’ultima misura compare un promemoria in rosso. Il peso inserito aggiorna anche quello usato per le attività esterne.</li>
       </ul>
       <h4>Volume settimanale e superserie (dalla v1.69)</h4>
       <ul>
@@ -714,6 +727,9 @@ window.addEventListener('error', ev => diagErr('errore pagina', ev.error || ev.m
    "avvio pagina"). Ora ogni finestra aperta aggiunge un passo alla cronologia del browser:
    - Indietro chiude la scheda di dettaglio o il pannello;
    - durante la seduta Indietro non esce: avvisa di usare Chiudi.
+   v1.71 — Progressi misurati: ripetizioni per serie registrate in seduta (proposta + correzione − / + nella pausa);
+   in Andamento il grafico «Forza: 1RM stimato» (Epley) per esercizio; nuova scheda «Misure» (peso, vita, torace,
+   spalle, braccio, coscia) con grafico, variazioni e promemoria dopo 28 giorni; fogli Forza e Misure nell'archivio Excel.
    v1.70 — Seduta: ora attuale al centro del riquadro dei tempi, tra «Trascorso» e «Fine prevista».
    v1.69 — Volume settimanale: tre opzioni attive di default e disattivabili in ⚙ Impostazioni (con «i» informativa):
    obiettivi a livelli (10 muscoli grandi, 6 trapezi/romboidi/lombari/adduttori/deltoidi posteriori, 4 supporto);
@@ -790,7 +806,7 @@ window.addEventListener('popstate', () => {
 
 window.addEventListener('unhandledrejection', ev => diagErr('promessa rifiutata', ev.reason));
 /* Versione dell'app: "1.N", con N = numero progressivo della pubblicazione; data = messa in produzione */
-const APP_VERSION = '1.70', APP_RELEASE = '2026-12-12';
+const APP_VERSION = '1.71', APP_RELEASE = '2026-12-12';
 /* v1.63 — APP INSTALLABILE (PWA). La stessa pagina gira su claude.ai e come app installata dal sito
    GitHub Pages (riconosciuta dal manifest nel <head>). Nell'app installata: niente account Claude
    (dati nel telefono, con backup in Impostazioni), funzionamento offline con il service worker sw.js,
@@ -2353,7 +2369,10 @@ function mergeHist(a, b) {
   const ext = [...xk.values()].sort((x, y) => y.t - x.t).slice(0, 500);
   const top = { ...(a.top || {}) };
   for (const [k, v] of Object.entries(b.top || {})) if (!top[k] || (v.t || 0) > (top[k].t || 0)) top[k] = v;
-  const out = { last, sessions, wt, work, pain, painAi, ext, top };
+  // v1.71: misure del corpo: una per id; vince la versione modificata per ultima (u), eliminazioni comprese
+  const mk = new Map(); for (const x of [...(a.meas || []), ...(b.meas || [])]) { const y = mk.get(x.id); if (!y || (x.u || 0) >= (y.u || 0)) mk.set(x.id, x); }
+  const meas = [...mk.values()].sort((x, y) => y.t - x.t).slice(0, 500);
+  const out = { last, sessions, wt, work, pain, painAi, ext, top, meas };
   if (prefs) out.prefs = prefs;
   return out;
 }
@@ -3070,7 +3089,7 @@ function renderHistory() {
   const r = document.getElementById('hreset'); if (!r) return;
   r.onclick = () => { document.getElementById('hconfirm').hidden = false; r.hidden = true; };
   document.getElementById('hno').onclick = () => renderHistory();
-  document.getElementById('hyes').onclick = () => { hist = { last:{}, sessions:[], prefs:hist.prefs, pain:hist.pain || [], painAi:hist.painAi || [], ext:hist.ext || [] }; saveHist(); renderPick(true); };
+  document.getElementById('hyes').onclick = () => { hist = { last:{}, sessions:[], prefs:hist.prefs, pain:hist.pain || [], painAi:hist.painAi || [], ext:hist.ext || [], meas:hist.meas || [] }; saveHist(); renderPick(true); };
 }
 
 /* Impostazioni: tempi, esercizi esclusi, esercizi con score sotto 10 */
@@ -3222,6 +3241,16 @@ function exportXlsx() {
   add(sess, 'Allenamenti', [18, 16, 10, 10, 9, 90]);
   add(exs, 'Esercizi', [34, 16, 30, 34, 26, 11, 18, 14, 7, 8]);
   add(sets, 'Impostazioni', [32, 60]);
+  // v1.71: ripetizioni e 1RM stimato per esercizio e seduta; misure del corpo
+  const reps = [];
+  for (const x of hist.sessions) for (const [id, r] of Object.entries(x.r || {})) {
+    const rr = (r || []).filter(n => n > 0); if (!rr.length || !byId[id]) continue;
+    const wv = (x.w && x.w[id]) || (x.wr && x.wr[id]) || '', w = kgNum(wv);
+    reps.push({ Data:d(x.t), Esercizio:byId[id].n + (x.m === 'free' ? ' (corpo libero)' : ''), Peso:wv, Ripetizioni:rr.join(' / '),
+      '1RM stimato (kg)':w > 0 ? Math.round(Math.max(...rr.map(n => EPLEY(w, n))) * 10) / 10 : '' });
+  }
+  add(reps, 'Forza', [18, 36, 14, 16, 16]);
+  add(measActive().map(m => ({ Data:d(m.t), ...Object.fromEntries(MEAS.map(([k, n, u]) => [`${n} (${u})`, m[k] || ''])) })), 'Misure', [18, 10, 10, 11, 11, 12, 11]);
   const buf = XLSX.write(wb, { bookType:'xlsx', type:'array', cellDates:true });
   saveFile(`archivio-allenamenti-${stamp()}.xlsx`, new Uint8Array(buf));
 }
@@ -3601,6 +3630,7 @@ const Player = {
     this.setStart = null; this.setTimes = [];   // per misurare quanto dura davvero una tua serie
     this.doneIds = []; this.sesT = 0; this.weights = {}; this.dropped = 0;
     this.doneBy = {};   // serie fatte per ogni passo: tornando indietro le ritrovi
+    this.reps = {};     // v1.71: ripetizioni fatte per esercizio e serie (per il 1RM stimato)
     this.sid = 's' + Date.now();      // identifica la seduta nelle serie registrate per il carico
     this.lock = 0; this.back = null;  // usati quando riapri gli attrezzi a seduta iniziata
     this.show();
@@ -3711,7 +3741,7 @@ const Player = {
       title:this.title, steps:this.steps, i:this.i, done:this.done, phase:this.phase,
       plan:curPlan, eqBase, t0:this.t0, setTimes:this.setTimes,
       doneIds:this.doneIds, weights:this.weights, sesT:this.sesT, sid:this.sid, lock:this.lock, back:this.back, doneBy:this.doneBy,
-      ssTo:this.ssTo == null ? null : this.ssTo };
+      ssTo:this.ssTo == null ? null : this.ssTo, reps:this.reps || {} };
   },
   persist(now) {
     if (this.el.hidden || this.phase === 'end' || !this.steps) return;
@@ -3730,7 +3760,7 @@ const Player = {
     Object.assign(this, { gk:s.gk, dk:s.dk, lv:s.lv, m:s.m, title:s.title, steps:s.steps, i:s.i, done:s.done,
       t0:s.t0 ? s.t0 + gap : null, setTimes:s.setTimes || [], doneIds:s.doneIds || [],
       weights:s.weights || {}, sesT:s.sesT || 0, setStart:Date.now(),
-      sid:s.sid || 's' + s.savedAt, lock:s.lock || 0, back:s.back || null, doneBy:{ ...(s.doneBy || {}) } });
+      sid:s.sid || 's' + s.savedAt, lock:s.lock || 0, back:s.back || null, doneBy:{ ...(s.doneBy || {}) }, reps:JSON.parse(JSON.stringify(s.reps || {})) });
     diag('info', 'ripresa seduta', { fase:s.phase, passo:s.i, serie:s.done, fatti:s.doneIds });
     if (s.phase === 'restEx') { this.i = Math.min(this.i + 1, this.steps.length); this.done = 0; }
     /* v1.69: pausa di una superserie (verso l'altro esercizio della coppia): si riparte dall'altro esercizio */
@@ -3803,11 +3833,15 @@ const Player = {
     const w = {}; for (const [id, v] of Object.entries(this.weights)) if (v) w[id] = v;
     // serie fatte per esercizio in questa seduta (anche esercizi non finiti): servono ai grafici dell'andamento
     const sets = {}; for (const x of hist.work || []) if (x.k.startsWith(this.sid + '|')) sets[x.id] = x.s;
+    /* v1.71: ripetizioni per serie (r) e, se il peso non è stato annotato in questa seduta, il peso
+       che l'app considerava in uso (wr = ultimo peso noto): servono al 1RM stimato */
+    const r = {}, wr = {};
+    for (const [id, a] of Object.entries(this.reps || {})) { const v = (a || []).filter(n => n > 0); if (v.length) { r[id] = (a || []).map(n => n || 0); if (!w[id] && lastWeight(id)) wr[id] = lastWeight(id); } }
     const ses = this.session;
     if (ses) {   // la voce viene sostituita, non modificata: funziona anche se è in sola lettura
-      hist.sessions[hist.sessions.indexOf(ses)] = { ...ses, ids:[...this.doneIds], w, d:this.dk, l:this.lv, m:this.m, s:sets };
+      hist.sessions[hist.sessions.indexOf(ses)] = { ...ses, ids:[...this.doneIds], w, d:this.dk, l:this.lv, m:this.m, s:sets, r, wr };
       saveHist();
-    } else { const n = logSession(this.gk, this.dk, [...this.doneIds], { l:this.lv, m:this.m, w, s:sets }); this.sesT = n ? n.t : 0; }
+    } else { const n = logSession(this.gk, this.dk, [...this.doneIds], { l:this.lv, m:this.m, w, s:sets, r, wr }); this.sesT = n ? n.t : 0; }
   },
   close() {
     SkipDlg.close();
@@ -3848,6 +3882,34 @@ const Player = {
   /* v1.45: un esercizio non completato (anche con 0 serie) si salta solo confermando
      con il pulsante centrale della finestra "Saltare l'esercizio?". La finestra dice
      quante serie sono state fatte e da quanto tempo l'esercizio è iniziato. */
+  /* v1.71 — RIPETIZIONI PER SERIE. A ogni «Serie fatta» l'app registra le ripetizioni proposte:
+     quelle della serie precedente, altrimenti quelle della stessa serie l'ultima volta, altrimenti il
+     limite alto della scheda. Nella pausa che segue (e nel riposo dopo l'ultima serie) un selettore
+     − / + le corregge. Esercizi a tempo o a distanza: niente ripetizioni. */
+  recRep(s, k) {
+    if (!s || s.type !== 'ex' || !repRange(s.t)) return;
+    const a = (this.reps = this.reps || {})[s.id] = this.reps[s.id] || [];
+    if (a[k]) return;   // serie rifatta tornando indietro: resta il valore già corretto
+    const prev = lastReps(s.id, this.m);
+    a[k] = a[k - 1] || (prev && prev[k]) || (prev && prev[prev.length - 1]) || repRange(s.t).hi;
+  },
+  repHtml(s) {
+    if (!s || s.type !== 'ex' || !repRange(s.t)) return '';
+    const a = (this.reps || {})[s.id] || [], k = Math.max(0, Math.min(this.done, s.s) - 1);
+    if (!this.done || !a[k]) return '';
+    const per = /per lato/.test(s.t) ? ' per lato' : '';
+    return `<div class="reps-log" data-rk="${k}"><span>Ripetizioni fatte · ${esc(byId[s.id].n)}, serie ${k + 1}${per}</span>
+      <span class="reps-ctl"><button class="mini-btn" data-a="rep" data-d="-1" aria-label="Una ripetizione in meno">−</button><b>${a[k]}</b><button class="mini-btn" data-a="rep" data-d="1" aria-label="Una ripetizione in più">+</button></span></div>`;
+  },
+  adjRep(d) {
+    const s = this.step(); if (!s || s.type !== 'ex') return;
+    const a = (this.reps || {})[s.id]; if (!a) return;
+    const k = Math.max(0, Math.min(this.done, s.s) - 1); if (!a[k]) return;
+    a[k] = Math.max(1, Math.min(100, a[k] + d));
+    const b = this.el.querySelector('.reps-log b'); if (b) b.textContent = a[k];
+    if (this.doneIds.includes(s.id)) safely('ripetizioni: cronologia', () => this.log());
+    this.persist();
+  },
   /* v1.69 — superserie: l'altro esercizio della coppia (indice nei passi) e se ha ancora serie da fare */
   partner(k = this.i) {
     const x = this.steps[k]; if (!x || x.type !== 'ex' || !x.ss) return -1;
@@ -3922,6 +3984,7 @@ const Player = {
       if (d >= 8 && d <= 180) this.setTimes.push(d);
     }
     this.done++;
+    safely('ripetizioni', () => this.recRep(s, this.done - 1));   // v1.71: ripetizioni della serie (proposta, correggibile nella pausa)
     diag('info', 'serie fatta', { es:s.id, serie:this.done, di:s.s, passo:this.i, di_passi:this.steps.length });
     addWork(this.sid + '|' + s.id, s.id, s.s);   // serie fatta → carico muscolare
     if (this.done >= s.s && !this.doneIds.includes(s.id)) { this.doneIds.push(s.id); markDone(s.id); safely('tap: cronologia', () => this.log()); }  // esercizio completato → memoria e cronologia
@@ -4037,7 +4100,7 @@ const Player = {
         ${isFree() && BWNOTE[e.id] ? `<div class="note">${BWNOTE[e.id]}</div>` : ''}
         ${this.partner() >= 0 ? `<div class="ss-tag">⇄ Superserie con <b>${esc(byId[this.steps[this.partner()].id].n)}</b> · ${s.ss === 1 ? `dopo ogni serie ${SS_TRANS}″ e passi all’altro` : `dopo ogni serie pausa ${fmt(s.p)} e torni al primo`}</div>` : ''}
         <div class="pl-target"><b>${s.s} serie × ${s.t}</b>${s.load ? ` · <span class="load lv-${s.lv}">${s.load}</span>` : ''}${s.ss === 1 ? '' : ` · pausa ${fmt(s.p)}`}${s.R && s.ss !== 1 ? ` · riposo ${fmt(s.R)}` : ''}${lastWeight(s.id) ? ` · ultima volta <b>${esc(lastWeight(s.id))}</b>` : ''}${progHtml(s.id)}</div>
-        ${this.rampNote(s)}${painNote(s.id)}
+        ${this.rampNote(s)}${painNote(s.id)}${this.phase === 'rest' ? this.repHtml(s) : ''}
         <div class="dots" aria-label="Serie fatte: ${this.done} di ${s.s}">${Array.from({ length:s.s }, (_, k) => `<i class="${k < this.done ? 'on' : ''}"></i>`).join('')}</div>
         ${this.moreHtml('ex', '⋯ Altro', `<div class="pl-detail"><button class="btn" data-a="detail" data-id="${e.id}">ⓘ Scheda dettagliata</button></div>
           ${s.from && byId[s.from] ? `<div class="note">Al posto di ${byId[s.from].n} (attrezzo non disponibile oggi)</div>` : ''}
@@ -4050,14 +4113,14 @@ const Player = {
         body = `<div class="label up">Superserie · ${s.ss === 1 ? 'passa a' : 'torna a'}</div><div class="stage-btn" data-a="detail" data-id="${ox.id}">${stageHtml(ox)}</div><h2>${ox.n}</h2>
           <div class="pl-target"><b>serie ${on + 1} di ${o.s} × ${o.t}</b>${o.load ? ` · <span class="load lv-${o.lv}">${o.load}</span>` : ''}${lastWeight(o.id) ? ` · ultima volta <b>${esc(lastWeight(o.id))}</b>` : ''}</div>
           <div class="dots" aria-label="${esc(e.n)}: serie fatte ${this.done} di ${s.s}">${Array.from({ length:s.s }, (_, k) => `<i class="${k < this.done ? 'on' : ''}"></i>`).join('')}</div>
-          <p class="hint">${esc(e.n)}: ${this.done} di ${s.s} serie fatte</p>`;
+          <p class="hint">${esc(e.n)}: ${this.done} di ${s.s} serie fatte</p>${this.repHtml(s)}`;
         big = { t:fmt(Timer.left() || (s.ss === 1 ? SS_TRANS : s.p)), s:s.ss === 1 ? 'Cambio' : 'Pausa del giro', dis:true };
         status = s.ss === 1 ? `Serie fatta · tra poco ${ox.n}` : `Giro fatto · si torna a ${ox.n}`;
       }
       if (this.phase === 'restEx') {
         // Durante il riposo mostriamo già il prossimo esercizio, per prepararsi
         const nx = byId[nextStep.id];
-        body = `<div class="label up">Prossimo esercizio · preparati</div><div class="stage-btn" data-a="detail" data-id="${nx.id}">${stageHtml(nx)}</div><h2>${nx.n}</h2>
+        body = `${this.repHtml(s)}<div class="label up">Prossimo esercizio · preparati</div><div class="stage-btn" data-a="detail" data-id="${nx.id}">${stageHtml(nx)}</div><h2>${nx.n}</h2>
           <div class="pl-target"><b>${nextStep.s} serie × ${nextStep.t}</b> · ${nextStep.load ? `<span class="load lv-${nextStep.lv}">${nextStep.load}</span>` : nx.eq}${progHtml(nx.id)}</div>
           ${this.moreHtml('how', 'Come si esegue', `<div class="pl-detail"><button class="btn" data-a="detail" data-id="${nx.id}">ⓘ Scheda dettagliata</button></div>
           ${isFree() && BWNOTE[nx.id] ? `<div class="note">${BWNOTE[nx.id]}</div>` : ''}${nx.note ? `<div class="note">${nx.note}</div>` : ''}
@@ -4264,6 +4327,7 @@ function playerAction(a, come) {
        if (k >= 0 && swapStep(exs, k, true, cur.l)) { Player.steps[Player.i] = { ...exs[k], type:'ex' }; Player.render(); }
      },
      detail: () => Detail.open(a.dataset.id),
+     rep: () => Player.adjRep(+a.dataset.d),
      goto: () => Player.go(+a.dataset.i - Player.i),
      sound: () => { sound = !sound; a.textContent = sound ? '🔊' : '🔇'; } })[a.dataset.a]();
 }
@@ -4467,6 +4531,7 @@ const Panel = {
     if (this.tab === 'next') safely('prossimi allenamenti', renderNext);
     if (this.tab === 'set') safely('impostazioni', renderSettings);
     if (this.tab === 'ext') safely('attività esterne', renderExt);
+    if (this.tab === 'meas') safely('misure', renderMeas);
   },
 };
 document.getElementById('pn-open').onclick = () => Panel.open();
@@ -5028,6 +5093,168 @@ function renderNext() {
   const P = safely('piano 5 giorni', () => planNext(S));
   el.innerHTML = planHtml(P, B, fmt1) || '<div class="tr-card"><p class="empty">Piano non disponibile.</p></div>';
 }
+/* =========================================================
+   v1.71 — FORZA (1RM stimato) E MISURE DEL CORPO
+   Perché: il modello forma/fatica è una stima teorica; i segnali più solidi dei progressi
+   per l'ipertrofia sono la forza negli stessi esercizi e le misure del corpo.
+   - 1RM stimato (Epley, 1985): peso × (1 + ripetizioni/30), sulla serie migliore della seduta.
+     È affidabile fino a circa 10–12 ripetizioni; oltre sovrastima o sottostima, ma per seguire
+     la tendenza dello stesso esercizio va bene. Esercizi senza peso: conta il numero di ripetizioni.
+   - Misure: peso, vita, torace, spalle, braccio, coscia, ogni 2–4 settimane nelle stesse condizioni.
+     Braccio e coscia che crescono con la vita stabile indicano muscolo più che grasso.
+   ========================================================= */
+// intervallo di ripetizioni della scheda ("10–12", "12 per lato", "20 totali"); null per esercizi a tempo o distanza
+const repRange = t => {
+  const x = String(t || '');
+  if (/[″"]|\d\s*m\b|×|passi|\bmin\b|\bsec\b|\bs\b/.test(x)) return null;
+  const m = x.match(/^(\d+)(?:\s*[–-]\s*(\d+))?/); if (!m) return null;
+  return { lo:+m[1], hi:+(m[2] || m[1]) };
+};
+const kgNum = v => { const m = String(v || '').replace(',', '.').match(/\d+(?:\.\d+)?/); return m ? +m[0] : 0; };
+// ripetizioni dell'ultima seduta (stessa modalità) per un esercizio
+function lastReps(id, mode) {
+  const x = hist.sessions.find(y => y.r && y.r[id] && (y.m === 'free') === (mode === 'free'));
+  return x ? x.r[id] : null;
+}
+const EPLEY = (w, r) => w * (1 + r / 30);
+// serie storica per esercizio (chiave id, o id@bw in corpo libero): [{t, v, w, reps, kg}]
+function strengthSeries() {
+  const out = {};
+  for (const x of [...hist.sessions].sort((a, b) => a.t - b.t)) {
+    for (const [id, reps] of Object.entries(x.r || {})) {
+      if (!byId[id]) continue;
+      const rr = (reps || []).filter(n => n > 0); if (!rr.length) continue;
+      const wv = (x.w && x.w[id]) || (x.wr && x.wr[id]) || '', w = kgNum(wv);
+      const v = w > 0 ? Math.max(...rr.map(r => EPLEY(w, r))) : Math.max(...rr);
+      const key = id + (x.m === 'free' ? '@bw' : '');
+      (out[key] = out[key] || []).push({ t:x.t, v, w:wv, reps:rr, kg:w > 0 });
+    }
+  }
+  return out;
+}
+let strSel = null;
+const fmtN = v => String(Math.round(v * 10) / 10).replace('.', ',');
+function strChange(arr) {   // variazione rispetto alla misura di circa 4 settimane prima (o la prima disponibile)
+  if (arr.length < 2) return null;
+  const last = arr[arr.length - 1], ref = [...arr].reverse().find(p => p.t <= last.t - 28 * DAY) || arr[0];
+  if (ref === last) return null;
+  return { pct:(last.v / ref.v - 1) * 100, since:ref.t };
+}
+function strengthHtml() {
+  const S = strengthSeries(), keys = Object.keys(S);
+  const head = `<div class="tr-card"><h3>Forza: 1RM stimato</h3>
+    <p class="hint">Il segnale più affidabile dei progressi: il carico massimo stimato per una ripetizione, dalla serie migliore di ogni seduta (formula di Epley: peso × (1 + ripetizioni ÷ 30)). Più preciso fino a 10–12 ripetizioni; per gli esercizi senza peso conta il numero di ripetizioni. Con i manubri il peso è quello di un manubrio. Le ripetizioni si registrano in seduta: dopo ogni «Serie fatta» l’app propone un numero che correggi con − e +.</p>`;
+  if (!keys.length) return head + '<p class="empty">Ancora nessuna serie con ripetizioni registrate: il grafico compare dalla prossima seduta.</p></div>';
+  // ordine: esercizi principali fissi del blocco, poi quelli con più sedute
+  const cs = coreState(), core = new Set(cs ? Object.values(cs.ids || {}) : []);
+  keys.sort((a, b) => (core.has(b.split('@')[0]) - core.has(a.split('@')[0])) || S[b].length - S[a].length);
+  if (!strSel || !S[strSel]) strSel = keys[0];
+  const arr = S[strSel], kg = arr[arr.length - 1].kg, unit = kg ? ' kg' : ' rip.';
+  const nm = k => byId[k.split('@')[0]].n + (k.endsWith('@bw') ? ' (corpo libero)' : '');
+  // grafico a linea
+  const W = 360, H = 180, pl = 38, pr = 10, pt = 10, pb = 24, iw = W - pl - pr, ih = H - pt - pb;   // viewBox vicino alla larghezza del telefono: testi leggibili
+  const vs = arr.map(p => p.v), lo = Math.min(...vs), hi = Math.max(...vs), pad = Math.max(1, (hi - lo) * .15);
+  const y0 = Math.max(0, lo - pad), y1 = hi + pad, t0 = arr[0].t, t1 = arr[arr.length - 1].t;
+  const X = t => pl + (t1 === t0 ? iw / 2 : (t - t0) / (t1 - t0) * iw), Y = v => pt + ih - (v - y0) / (y1 - y0) * ih;
+  const ticks = [y0, (y0 + y1) / 2, y1];
+  const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="1RM stimato di ${esc(nm(strSel))} nel tempo">
+    ${ticks.map(v => `<line x1="${pl}" x2="${W - pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${pl - 6}" y="${Y(v) + 4}" text-anchor="end">${fmtN(v)}</text>`).join('')}
+    ${arr.length > 1 ? `<polyline class="ln" points="${arr.map(p => `${X(p.t).toFixed(1)},${Y(p.v).toFixed(1)}`).join(' ')}"/>` : ''}
+    ${arr.map(p => `<circle class="pt" cx="${X(p.t).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="4.5"><title>${fmtDate(p.t)}: ${fmtN(p.v)}${unit}${p.kg ? ` (${esc(p.w)} × ${p.reps.join('/')})` : ` (${p.reps.join('/')})`}</title></circle>`).join('')}
+    <text x="${pl}" y="${H - 8}">${fmtDate(t0)}</text>${t1 !== t0 ? `<text x="${W - pr}" y="${H - 8}" text-anchor="end">${fmtDate(t1)}</text>` : ''}</svg>`;
+  const last = arr[arr.length - 1], ch = strChange(arr);
+  const rows = keys.map(k => { const a = S[k], l = a[a.length - 1], c = strChange(a);
+    return `<tr><td>${esc(nm(k))}</td><td>${fmtN(l.v)}${l.kg ? ' kg' : ' rip.'}</td><td>${c ? `${c.pct >= 0 ? '+' : ''}${fmtN(c.pct)}%` : '—'}</td><td>${a.length}</td></tr>`; }).join('');
+  return head + `<div class="row">${keys.slice(0, 12).map(k => `<button class="chip" data-str="${k}" aria-pressed="${k === strSel}">${esc(nm(k))}</button>`).join('')}</div>
+    <div class="tiles"><div class="tile"><span>Ultima seduta</span><b>${fmtN(last.v)}${unit}</b><small class="hint">${fmtDate(last.t)} · ${last.kg ? `${esc(last.w)} × ${last.reps.join('/')}` : last.reps.join('/') + ' ripetizioni'}</small></div>
+      <div class="tile"><span>Variazione</span><b>${ch ? `${ch.pct >= 0 ? '+' : ''}${fmtN(ch.pct)}%` : '—'}</b><small class="hint">${ch ? 'dal ' + fmtDate(ch.since) : 'servono almeno 2 sedute'}</small></div></div>
+    <div class="str-chart">${svg}</div>
+    <details><summary class="hint" style="cursor:pointer">Tutti gli esercizi in tabella</summary>
+      <table class="tr-table"><tr><th>Esercizio</th><th>Ultimo</th><th>Variazione (≈ 4 settimane)</th><th>Sedute</th></tr>${rows}</table></details></div>`;
+}
+function bindStrength(el) {
+  el.querySelectorAll('[data-str]').forEach(b => b.onclick = () => { strSel = b.dataset.str; renderTrend(); });
+}
+
+/* ---------- Misure del corpo ---------- */
+const MEAS = [['peso', 'Peso', 'kg'], ['vita', 'Vita', 'cm'], ['torace', 'Torace', 'cm'], ['spalle', 'Spalle', 'cm'], ['braccio', 'Braccio', 'cm'], ['coscia', 'Coscia', 'cm']];
+let measDraft = null, measSel = 'peso', measDelArm = null;
+const measActive = () => (hist.meas || []).filter(m => !m.del).sort((a, b) => b.t - a.t);
+const dateIn = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+function renderMeas() {
+  const el = document.getElementById('meas-body'); if (!el) return;
+  if (!measDraft) measDraft = { when:dateIn(Date.now()) };
+  const x = measDraft, list = measActive(), last = list[0];
+  const days = last ? Math.floor((Date.now() - last.t) / DAY) : null;
+  const fld = ([k, n, u]) => `<label>${n} (${u})<input data-m="${k}" inputmode="decimal" value="${esc(String(x[k] ?? ''))}" placeholder="${last && last[k] ? fmtN(last[k]) : ''}"></label>`;
+  // variazioni: ultima misura rispetto a circa 4 settimane prima e alla prima
+  const chg = k => { const a = list.filter(m => m[k] > 0); if (a.length < 2) return null;
+    const l = a[0], ref4 = a.find(m => m.t <= l.t - 28 * DAY) || a[a.length - 1], first = a[a.length - 1];
+    return { l, d4:l[k] - ref4[k], t4:ref4.t, d0:l[k] - first[k], t0:first.t }; };
+  const sign = v => `${v > 0 ? '+' : v < 0 ? '−' : ''}${fmtN(Math.abs(v))}`;
+  const series = list.filter(m => m[measSel] > 0).reverse();
+  let chart = '';
+  if (series.length) {
+    const W = 360, H = 160, pl = 38, pr = 10, pt = 10, pb = 24, iw = W - pl - pr, ih = H - pt - pb;
+    const vs = series.map(m => m[measSel]), lo = Math.min(...vs), hi = Math.max(...vs), pad = Math.max(.5, (hi - lo) * .2);
+    const y0 = lo - pad, y1 = hi + pad, t0 = series[0].t, t1 = series[series.length - 1].t;
+    const X = t => pl + (t1 === t0 ? iw / 2 : (t - t0) / (t1 - t0) * iw), Y = v => pt + ih - (v - y0) / (y1 - y0) * ih;
+    const u = MEAS.find(m => m[0] === measSel)[2];
+    chart = `<div class="str-chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Andamento di ${measSel}">
+      ${[y0, (y0 + y1) / 2, y1].map(v => `<line x1="${pl}" x2="${W - pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${pl - 6}" y="${Y(v) + 4}" text-anchor="end">${fmtN(v)}</text>`).join('')}
+      ${series.length > 1 ? `<polyline class="ln" points="${series.map(m => `${X(m.t).toFixed(1)},${Y(m[measSel]).toFixed(1)}`).join(' ')}"/>` : ''}
+      ${series.map(m => `<circle class="pt" cx="${X(m.t).toFixed(1)}" cy="${Y(m[measSel]).toFixed(1)}" r="4.5"><title>${fmtDate(m.t)}: ${fmtN(m[measSel])} ${u}</title></circle>`).join('')}
+      <text x="${pl}" y="${H - 8}">${fmtDate(t0)}</text>${t1 !== t0 ? `<text x="${W - pr}" y="${H - 8}" text-anchor="end">${fmtDate(t1)}</text>` : ''}</svg></div>`;
+  }
+  el.innerHTML = `<div class="tr-card"><h3>Misure del corpo</h3>
+    <p class="hint">Misura ogni 2–4 settimane, al mattino, a digiuno e prima dell’allenamento, sempre negli stessi punti. Basta compilare i campi che ti interessano.
+      <button class="info-i" type="button" data-info="meas" aria-expanded="false" aria-controls="info-meas" title="Come misurare" style="margin:0 0 0 6px;vertical-align:middle">i</button></p>
+    <p class="hint" id="info-meas" hidden><b>Come misurare.</b> Metro da sarta aderente ma senza stringere, muscoli rilassati. <b>Vita</b>: all’altezza dell’ombelico, a fine espirazione. <b>Torace</b>: sotto le ascelle, sulla linea dei capezzoli. <b>Spalle</b>: nel punto più largo, braccia lungo i fianchi. <b>Braccio</b>: a metà tra spalla e gomito, braccio rilassato, sempre lo stesso lato. <b>Coscia</b>: a metà tra inguine e ginocchio, in piedi, peso su entrambe le gambe. <b>Peso</b>: dopo il bagno, prima di colazione; conta la tendenza, non il singolo giorno. Lettura: braccio, coscia e torace che crescono con la vita stabile indicano più muscolo; se cresce soprattutto la vita, aumenta il grasso. Peso e vita in calo con forza stabile o in crescita indicano una ricomposizione favorevole.</p>
+    ${days === null ? '<p class="note">Nessuna misura registrata: inizia oggi per avere un punto di partenza.</p>'
+      : days > 28 ? `<p class="warn">Ultima misura ${days} giorni fa: è il momento di misurarti di nuovo.</p>` : `<p class="hint">Ultima misura: ${days === 0 ? 'oggi' : days === 1 ? 'ieri' : days + ' giorni fa'}.</p>`}
+    <div class="ext-form">
+      <label class="wide">Data<input data-m="when" type="date" value="${x.when}"></label>
+      ${MEAS.map(fld).join('')}
+    </div>
+    <button class="start" id="meas-save" type="button">Salva le misure</button></div>
+    ${list.length ? `<div class="tr-card"><h3>Andamento</h3>
+      <div class="row">${MEAS.map(([k, n]) => `<button class="chip" data-msel="${k}" aria-pressed="${k === measSel}">${n}</button>`).join('')}</div>
+      ${chart || '<p class="empty">Nessun valore registrato per questa misura.</p>'}
+      <table class="tr-table"><tr><th>Misura</th><th>Ultima</th><th>≈ 4 settimane</th><th>Dall’inizio</th></tr>
+      ${MEAS.map(([k, n, u]) => { const c = chg(k), l = list.find(m => m[k] > 0);
+        return l ? `<tr><td>${n}</td><td>${fmtN(l[k])} ${u}</td><td>${c ? sign(c.d4) + ' ' + u : '—'}</td><td>${c ? sign(c.d0) + ' ' + u : '—'}</td></tr>` : ''; }).join('')}</table></div>
+    <div class="tr-card"><h3>Misure registrate</h3><ul class="ext-list">${list.slice(0, 40).map(m => `<li><span><b>${fmtDate(m.t)}</b><br><small class="hint">${MEAS.filter(([k]) => m[k] > 0).map(([k, n, u]) => `${n} ${fmtN(m[k])} ${u}`).join(' · ')}</small></span>
+      <button class="mini-btn" data-mdel="${m.id}">${measDelArm === m.id ? 'Tocca di nuovo' : 'Elimina'}</button></li>`).join('')}</ul></div>` : ''}`;
+  el.querySelectorAll('[data-m]').forEach(inp => inp.oninput = () => { x[inp.dataset.m] = inp.value.trim(); });
+  el.querySelectorAll('[data-msel]').forEach(b => b.onclick = () => { measSel = b.dataset.msel; renderMeas(); });
+  el.querySelectorAll('[data-info]').forEach(b => b.onclick = () => { const t = el.querySelector('#info-' + b.dataset.info), o = t.hidden; t.hidden = !o; b.setAttribute('aria-expanded', String(o)); });
+  el.querySelector('#meas-save').onclick = () => {
+    const rec = { id:'m' + Date.now(), u:Date.now() };
+    // data di oggi = adesso; un altro giorno = ore 8 di quel giorno
+    const d = x.when && x.when !== dateIn(Date.now()) ? new Date(x.when + 'T08:00') : new Date(); rec.t = isNaN(d) ? Date.now() : Math.min(Date.now(), d.getTime());
+    let n = 0, bad = '';
+    for (const [k, nn] of MEAS) {
+      if (!x[k]) continue;
+      const v = parseFloat(String(x[k]).replace(',', '.'));
+      const ok = k === 'peso' ? v > 30 && v < 250 : v > 10 && v < 250;
+      if (!ok) { bad = nn; break; }
+      rec[k] = Math.round(v * 10) / 10; n++;
+    }
+    if (bad) return toast(`Valore non valido: ${bad}`);
+    if (!n) return toast('Inserisci almeno una misura');
+    (hist.meas = hist.meas || []).push(rec);
+    if (rec.peso && rec.t >= Date.now() - 7 * DAY) { prefs().bw = rec.peso; prefs().t = Date.now(); }   // il peso aggiorna anche le stime delle attività esterne
+    saveHist(); diag('info', 'misure salvate', rec);
+    measDraft = null; toast('Misure salvate'); renderMeas();
+  };
+  el.querySelectorAll('[data-mdel]').forEach(b => b.onclick = () => {
+    const id = b.dataset.mdel;
+    if (measDelArm !== id) { measDelArm = id; renderMeas(); setTimeout(() => { if (measDelArm === id) { measDelArm = null; if (!Panel.el.hidden && Panel.tab === 'meas') renderMeas(); } }, 4000); return; }
+    measDelArm = null;
+    const m = (hist.meas || []).find(z => z.id === id); if (m) { m.del = true; m.u = Date.now(); }
+    saveHist(); toast('Misura eliminata'); renderMeas();
+  });
+}
 function renderTrend() {
   const el = document.getElementById('trend'); if (!el) return;
   const S = ffSeries(), today = S.filter(p => !p.fut).pop();
@@ -5062,6 +5289,9 @@ function renderTrend() {
       <table class="tr-table"><tr><th>Giorno</th><th>Serie</th><th>Forma guadagnata</th><th>Fatica a fine giornata</th><th>Resa</th></tr>
       ${[...B].sort((a, b) => b.r - a.r).map(b => `<tr><td>${b.top ? '★' + b.top + ' ' : ''}${fmtDate(b.d)}</td><td>${fmt1(b.L)}</td><td>${b.dF >= 0 ? '+' : ''}${fmt1(b.dF)}</td><td>${fmt1(b.A)}</td><td>${b.idx}</td></tr>`).join('')}</table></details>`
     : `<p class="empty">Servono almeno ${BEST_WARM} giorni di dati e un allenamento dopo: il grafico compare da lì.</p>`}</div>` : '');
+  // v1.71: forza (1RM stimato) dagli esercizi con ripetizioni registrate
+  el.insertAdjacentHTML('beforeend', safely('forza', strengthHtml) || '');
+  safely('forza: comandi', () => bindStrength(el));
   const bbox = el.querySelector('#bd');
   if (bbox && B.length) {
     bbox.innerHTML = bestChart(B, Math.max(300, Math.round(bbox.clientWidth || 600)));
