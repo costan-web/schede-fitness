@@ -146,6 +146,11 @@ html,body{overscroll-behavior-y:none}
 .pl h2{font-size:2rem;margin:0}
 .pl-target{font-size:1.05rem;color:var(--muted)}
 .pl-target b{color:var(--ink)}
+.ss-tag{font-size:.92rem;color:var(--ink);background:var(--accent-soft);border-radius:8px;padding:4px 8px;margin:4px 0}
+.opt-row{display:flex;align-items:flex-end;gap:8px;margin-top:12px}.opt-row label{flex:1;display:grid;gap:4px;font-size:.85rem;font-weight:600}
+.opt-row select{font:500 .95rem var(--f-body);padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.info-i{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--accent);background:var(--surface);color:var(--accent);font:italic 700 15px Georgia,serif;cursor:pointer;margin-bottom:4px}
+.info-i[aria-expanded="true"]{background:var(--accent);color:#fff}
 .dots{display:flex;gap:8px;justify-content:center}
 .dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--accent)}
 .dots i.on{background:var(--accent)}
@@ -474,7 +479,7 @@ small.comp{color:var(--accent);font-weight:600}
 <div class="panel" id="panel" hidden role="dialog" aria-modal="true" aria-label="Impostazioni e andamento">
   <div class="pn">
     <div class="pn-top"><h2>Impostazioni e andamento</h2><button class="btn primary" id="pn-close" type="button">✕ Chiudi</button></div>
-    <p class="ver" id="app-ver">Versione 1.68 · in produzione dal 08/12/2026 · <span id="mem-pn"></span></p>
+    <p class="ver" id="app-ver">Versione 1.69 · in produzione dal 12/12/2026 · <span id="mem-pn"></span></p>
     <div class="pn-tabs" role="tablist">
       <button class="tab" role="tab" data-tab="trend" aria-pressed="true">Andamento</button>
       <button class="tab" role="tab" data-tab="next" aria-pressed="false">Prossimi allenamenti</button>
@@ -487,7 +492,7 @@ small.comp{color:var(--accent);font-weight:600}
     <div class="pn-pane" data-pane="ext" hidden><div id="ext-body"></div></div>
     <div class="pn-pane settings" data-pane="set" hidden><div id="settings-body"></div></div>
     <div class="pn-pane" data-pane="guide" hidden>
-    <p class="ver">Schede Sala Fitness · versione 1.68 · in produzione dal 08/12/2026. Foto: <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">free-exercise-db</a> (pubblico dominio); dove la foto usa un attrezzo diverso dal tuo, la scheda indica come adattarlo. L’app si mette a schermo intero (senza le barre del browser e di Claude) al primo tocco sulla pagina, se il browser lo consente; il pulsante ✕ accanto a ⚙ serve per uscire, e ⛶ per rientrare. Nell’app installata, per chiuderla usa il gesto Indietro dalla pagina iniziale (l’icona ⏻ lo ricorda: Android non permette a un’app web di chiudersi da sola). Il simbolo ☀ accanto a ⚙ indica lo schermo tenuto acceso, ☾ che non lo è ancora (tocca la pagina). Il numero dopo il punto sale a ogni pubblicazione; le modifiche sono descritte nel registro della Documentazione.</p>
+    <p class="ver">Schede Sala Fitness · versione 1.69 · in produzione dal 12/12/2026. Foto: <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">free-exercise-db</a> (pubblico dominio); dove la foto usa un attrezzo diverso dal tuo, la scheda indica come adattarlo. L’app si mette a schermo intero (senza le barre del browser e di Claude) al primo tocco sulla pagina, se il browser lo consente; il pulsante ✕ accanto a ⚙ serve per uscire, e ⛶ per rientrare. Nell’app installata, per chiuderla usa il gesto Indietro dalla pagina iniziale (l’icona ⏻ lo ricorda: Android non permette a un’app web di chiudersi da sola). Il simbolo ☀ accanto a ⚙ indica lo schermo tenuto acceso, ☾ che non lo è ancora (tocca la pagina). Il numero dopo il punto sale a ogni pubblicazione; le modifiche sono descritte nel registro della Documentazione.</p>
     <details class="guide" id="guide">
       <summary>Istruzioni</summary>
       <h4>Scegliere l’allenamento</h4>
@@ -521,6 +526,13 @@ small.comp{color:var(--accent);font-weight:600}
         <li>Un esercizio conta come fatto quando completi tutte le serie (pause e riposo non contano). A ogni allenamento l’app propone prima quelli mai fatti, poi quelli fatti meno di recente. Nello stesso set non si accumulano esercizi per un solo muscolo: tra i meno recenti, al massimo una quota per ciascun muscolo principale (es. Braccia da 8 esercizi: non più di 3 per avambracci). Gli esercizi aggiunti il 21/11/2026 (avambracci, tibiali, flessori dell’anca, femorali, adduttori, medio gluteo, quadricipiti, trapezi, collo, serrato, lombari, romboidi) entrano nella rotazione in modo graduale.</li>
         <li><b>⇄ Cambia</b> (nel piano o prima di iniziare l’esercizio) lo sostituisce con un equivalente per zona e livello e toglie 1 punto di <b>score</b> a quello sostituito (si parte da 10). Ogni punto perso lo fa proporre più di rado.</li>
         <li><b>Non proporre più</b> esclude un esercizio; lo ritrovi in Impostazioni in “Esercizi esclusi” per riattivarlo.</li>
+      </ul>
+      <h4>Volume settimanale e superserie (dalla v1.69)</h4>
+      <ul>
+        <li>In ⚙ Impostazioni › <b>Volume settimanale e superserie</b> ci sono tre opzioni, attive di default; la <b>i</b> accanto a ognuna spiega cosa fa.</li>
+        <li><b>Obiettivi a livelli</b>: 10–20 serie a settimana per i muscoli grandi, almeno 6 per trapezi, romboidi, lombari, adduttori e deltoidi posteriori (lavorano molto come secondari), almeno 4 per i muscoli di supporto. Nel grafico la linea su ogni barra è l’obiettivo di quel muscolo.</li>
+        <li><b>Piano guidato dalle serie mancanti</b>: il tempo che avanza va in esercizi o serie per i muscoli più indietro, posto per i curl nel Misto, set dei prossimi giorni sui muscoli indietro da due settimane e, in Prossimi allenamenti, quante serie mancano agli obiettivi della settimana.</li>
+        <li><b>Superserie</b>: due esercizi di muscoli opposti in alternanza (serie di A, 15″, serie di B, pausa del giro). In seduta la scritta «⇄ Superserie con…» indica la coppia; il passaggio all’altro esercizio è automatico e «Esercizio succ.» lo anticipa. A parità di tempo entrano più serie.</li>
       </ul>
       <h4>Andamento e Prossimi allenamenti</h4>
       <ul>
@@ -700,6 +712,10 @@ window.addEventListener('error', ev => diagErr('errore pagina', ev.error || ev.m
    "avvio pagina"). Ora ogni finestra aperta aggiunge un passo alla cronologia del browser:
    - Indietro chiude la scheda di dettaglio o il pannello;
    - durante la seduta Indietro non esce: avvisa di usare Chiudi.
+   v1.69 — Volume settimanale: tre opzioni attive di default e disattivabili in ⚙ Impostazioni (con «i» informativa):
+   obiettivi a livelli (10 muscoli grandi, 6 trapezi/romboidi/lombari/adduttori/deltoidi posteriori, 4 supporto);
+   piano guidato dalle serie mancanti (tempo avanzato ai muscoli indietro, posto «curl» nel Misto, set dei prossimi giorni
+   sui muscoli indietro da 2 settimane, serie mancanti alla settimana); superserie tra muscoli antagonisti.
    v1.68 — App installata: accesso con email e password (Supabase), dati per utente sincronizzati tra dispositivi.
    v1.67 — ⏻: niente conferma, solo l'indicazione di chiudere con il gesto Indietro (Android non permette altro).
    v1.66 — Pagina iniziale: scelta della seduta in schede separate (Dove, Set, Durata e livello, Riscaldamento).
@@ -771,7 +787,7 @@ window.addEventListener('popstate', () => {
 
 window.addEventListener('unhandledrejection', ev => diagErr('promessa rifiutata', ev.reason));
 /* Versione dell'app: "1.N", con N = numero progressivo della pubblicazione; data = messa in produzione */
-const APP_VERSION = '1.68', APP_RELEASE = '2026-12-08';
+const APP_VERSION = '1.69', APP_RELEASE = '2026-12-12';
 /* v1.63 — APP INSTALLABILE (PWA). La stessa pagina gira su claude.ai e come app installata dal sito
    GitHub Pages (riconosciuta dal manifest nel <head>). Nell'app installata: niente account Claude
    (dati nel telefono, con backup in Impostazioni), funzionamento offline con il service worker sw.js,
@@ -1756,7 +1772,12 @@ const MIX_SLOTS = [
   ['sc_swing','ga_bridge','ga_hipthrust','sc_goodm','gl_kickback','gl_monster','gm_hydrant','fe_slide'],   // anca 2 / glutei
   ['sp_lat','sp_facepull','sp_pullapart','sp_rear','sp_scap','sp_reardrow','sp_bupright','sp_lat1band','sp_yraise','sp_increar','se_scaption','tr_dbshrug'],   // spalle 2 (+ elastico)
   ['deadbug','russian','knee','benchlr','woodchop','revcrunch'],           // core: dinamico
+  // v1.69: posto «braccia: curl», usato solo con l'opzione «Piano guidato dalle serie mancanti».
+  // Nessun posto del Misto aveva i bicipiti come muscolo principale: nelle 4 settimane fino al 6/12
+  // ricevevano in media 4,5 serie frazionali, quasi tutte indirette dalle tirate.
+  ['br_curl','br_hammer','br_rotcurl','br_zottman','br_inccurl','br_conc','br_bbcurl'],   // braccia: curl
 ];
+const CURL_SLOT = 13;
 /* Esercizi aggiunti il 21/11/2026: senza storico contano come "fatti" quel giorno,
    così entrano nella rotazione in modo graduale (dopo quelli non fatti da più tempo)
    invece di occupare tutte insieme le sedute successive. */
@@ -1810,6 +1831,7 @@ function pickIds(gk, n, L) {
     const recSec = {};
     const secOk = id => Object.entries(musclesOf(id)).every(([m, w]) => w >= 1 || secLoad(m) < READY || (recSec[m] || 0) + SETS * w <= REC_SEC);
     const slots = MIX_SLOTS.map((cands, si) => {
+      if (si === CURL_SLOT && !needOn()) return null;   // v1.69: posto dei curl solo con l'opzione attiva
       const avail = cands.filter(id => !isBanned(id) && allowed(id) && !painBlocked(id) && !(FREE_SLOT.has(id) && !isFree())
         && primLoad(id) < FATIGUED && secTier(id) < 2 && !(PLYO.has(id) && primLoad(id) >= READY));
       const ok = fitLevel(avail, L, 1);
@@ -1983,8 +2005,51 @@ function restBetween(a, b) {
 // ricalcola i riposi di una lista di esercizi (piano o passi della seduta) guardando l'esercizio successivo
 function setRests(list) {
   const xs = list.filter(x => !x.type || x.type === 'ex');
-  xs.forEach((x, i) => { x.R = restBetween(x.id, xs[i + 1] && xs[i + 1].id); });
+  // v1.69: coppie di superserie tra esercizi vicini (opzione «ss»); senza opzione nessuna coppia
+  xs.forEach(x => { if (x.ss) { delete x.ss; delete x.sp; x.p = pauseOf(x.id); } });
+  if (ssOn()) for (let i = 0; i + 1 < xs.length; i++) if (canPair(xs[i], xs[i + 1])) { xs[i].ss = 1; xs[i + 1].ss = 2; i++; }
+  xs.forEach((x, i) => {
+    x.R = x.ss === 1 ? SS_TRANS : restBetween(x.id, xs[i + 1] && xs[i + 1].id);
+    if (x.ss === 2) { x.p = Math.max(pauseOf(x.id), pauseOf(xs[i - 1].id)); xs[i - 1].sp = x.s; }   // pausa del giro: dopo B, prima di tornare ad A
+  });
   return list;
+}
+/* =========================================================
+   v1.69 — SUPERSERIE TRA MUSCOLI ANTAGONISTI (opzione «ss», attiva di default)
+   Due esercizi di muscoli opposti si alternano: serie di A → 15″ per cambiare → serie di B →
+   pausa del giro → A … Ogni muscolo riposa mentre lavora l'altro, quindi il suo recupero resta
+   pieno (pausa del giro + serie dell'altro + cambio), ma la seduta dura circa il 20% in meno per
+   coppia e nel tempo scelto entrano più serie. Le superserie antagoniste non riducono ripetizioni
+   né volume rispetto alle serie tradizionali (Robbins e coll. 2010; Paz e coll. 2017; rassegna di
+   Krzysztofik e coll. 2019 sulle tecniche avanzate per l'ipertrofia).
+   Regole: numero di serie uguale o diverso di 1 (l'ultima serie in più si fa da sola); niente
+   multiarticolari pesanti (massima attenzione alla tecnica) né salti; mai due esercizi col bilanciere
+   (si dovrebbero cambiare i dischi a ogni giro); un esercizio col bilanciere non si sposta dal suo blocco.
+   ========================================================= */
+const SS_TRANS = 15;   // secondi per passare da A a B
+const ANTAG = {
+  pettorali:['dorsali', 'romboidi', 'deltoidi_post'], dorsali:['pettorali', 'deltoidi'], romboidi:['pettorali', 'deltoidi'],
+  deltoidi:['dorsali', 'romboidi', 'deltoidi_post'], deltoidi_post:['pettorali', 'deltoidi'],
+  bicipiti:['tricipiti'], tricipiti:['bicipiti'], quadricipiti:['femorali'], femorali:['quadricipiti'],
+  addome:['lombari'], lombari:['addome'],
+};
+const setupOf = id => SETUP_EQ.find(eq => eqUsed(id).includes(eq)) || '';
+function canPair(a, b) {
+  if (!a || !b || !byId[a.id] || !byId[b.id] || a.id === b.id || Math.abs(a.s - b.s) > 1) return false;
+  const ma = primaryOf(a.id), mb = primaryOf(b.id);
+  if (!ma || !mb || !(ANTAG[ma] || []).includes(mb)) return false;
+  if (kindOf(a.id) === 'heavy' || kindOf(b.id) === 'heavy' || PLYO.has(a.id) || PLYO.has(b.id)) return false;
+  return !(setupOf(a.id) === 'bilanciere' && setupOf(b.id) === 'bilanciere');   // due bilancieri = ricaricare i dischi a ogni giro
+}
+// avvicina gli antagonisti: per ogni esercizio, il primo antagonista libero più avanti va subito dopo
+function pairUp(list) {
+  const out = list.slice();
+  for (let i = 0; i < out.length - 1; i++) {
+    if (canPair(out[i], out[i + 1])) { i++; continue; }
+    const j = out.findIndex((y, k) => k > i + 1 && canPair(out[i], y) && setupOf(y.id) !== 'bilanciere');   // il bilanciere resta nel suo blocco
+    if (j > 0) { out.splice(i + 1, 0, out.splice(j, 1)[0]); i++; }
+  }
+  return out;
 }
 const TEMPO = { heavy:'3″ in discesa, 1″ fermo, 2″ in salita', multi:'3″ in discesa, salita controllata',
   compl:'2–3″ in discesa, salita controllata', light:'2″ in discesa, senza strappi' };
@@ -1994,7 +2059,9 @@ const KINDN = { heavy:'multiarticolare pesante', multi:'multiarticolare', compl:
 // muscolo principale di un esercizio (il primo del campo "mu")
 const primaryOf = id => (Object.entries(musclesOf(id)).find(([, w]) => w === 1) || [])[0] || null;
 // secondi stimati di un passo del piano
-const stepSec = x => x.s * WORK + (x.s - 1) * x.p + x.R;
+// v1.69: A di una superserie = serie + cambi (la pausa del giro è in B); con una serie in più di B, l'ultima ha la sua pausa
+const stepSec = (x, W = WORK) => x.ss === 1 ? x.s * W + Math.min(x.s, x.sp || x.s) * SS_TRANS + Math.max(0, x.s - (x.sp || x.s)) * x.p
+  : x.s * W + (x.s - 1) * x.p + x.R;
 
 // Costruisce la sequenza di esercizi di un set per una durata
 function buildPlan(gk, dk, L = cur.l) {
@@ -2005,13 +2072,22 @@ function buildPlan(gk, dk, L = cur.l) {
     // la durata scelta comprende il riscaldamento (movimenti e pause di preparazione) e gli eventuali +5′
     const target = totMin(dk) * 60 - warmSec(gk);   // secondi disponibili per gli esercizi
     const nMax = gk === 'misto' ? MIX_SLOTS.length : poolFor(gk).length;
-    const ids = pickIds(gk, Math.min(d.n + (cur.x ? 2 : 0), nMax), L);
+    const nBase = Math.min(d.n + (cur.x ? 2 : 0), nMax);
+    const ids = pickIds(gk, nBase, L);
+    /* v1.69: nel Misto, con superserie o piano guidato, 2 esercizi di riserva (i successivi per priorità):
+       entrano al passo 3 solo se il tempo risparmiato lo consente */
+    const spare = gk === 'misto' && (ssOn() || needOn()) && nBase < nMax
+      ? pickIds(gk, Math.min(nBase + 2, nMax), L).filter(id => !ids.includes(id)) : [];
     const used = {};                                             // serie efficaci per muscolo nel piano
     const room = (id, s) => Object.entries(musclesOf(id)).every(([m, w]) => (used[m] || 0) + w * s <= SESSION_CAP);
     const take = (id, s) => { for (const [m, w] of Object.entries(musclesOf(id))) used[m] = (used[m] || 0) + w * s; };
     const item = (id, s, comp) => ({ id, s, t:byId[id].reps, load:loadFor(id, L), lv:effLevel(id, L),
       p:pauseOf(id), R:restAfter(id), ...(comp ? { comp:true } : {}) });
-    const total = list => list.reduce((a, x, i) => a + stepSec({ ...x, R: i === list.length - 1 ? 0 : x.R }), 0);
+    const total0 = list => list.reduce((a, x, i) => a + stepSec({ ...x, R: i === list.length - 1 ? 0 : x.R }), 0);
+    // v1.69: con le superserie la durata si stima sul piano già accoppiato
+    const total = list => ssOn() ? total0(setRests(pairUp(list.map(x => ({ ...x }))))) : total0(list);
+    // v1.69: bisogno del muscolo principale nella settimana (opzione «Piano guidato dalle serie mancanti»)
+    const needP = id => { const m = primaryOf(id); return m && PLAN_NEED ? PLAN_NEED[m] || 0 : 0; };
     const minS = Math.min(2, d.s);
 
     // 1) esercizi del set, con il tetto di serie per muscolo
@@ -2023,8 +2099,21 @@ function buildPlan(gk, dk, L = cur.l) {
     }
     // 2) troppo lungo: si tolgono gli ultimi (isolamenti), mai sotto i 2 esercizi
     while (plan.length > 2 && total(plan) > target + 60) {
-      const x = plan.pop();
+      // v1.69: con l'opzione attiva esce l'esercizio del muscolo che ha meno bisogno di serie (a parità, l'ultimo)
+      let k = plan.length - 1;
+      if (needOn()) {   // gli esercizi principali fissi del blocco restano (servono alla progressione del carico)
+        const cs = coreState(), core = new Set(cs ? Object.values(cs.ids || {}) : []);
+        const free = plan.map((y, j) => j).filter(j => !core.has(plan[j].id));
+        if (free.length) { k = free[free.length - 1]; for (const j of free) if (needP(plan[j].id) <= needP(plan[k].id)) k = j; }
+      }
+      const x = plan.splice(k, 1)[0];
       for (const [m, w] of Object.entries(musclesOf(x.id))) used[m] -= w * x.s;
+    }
+    // 3-bis) v1.69 — Misto: tempo avanzato (superserie) → esercizi di riserva, prima quelli dei muscoli più indietro
+    if (spare.length) for (const id of spare.slice().sort((a, b) => needP(b) - needP(a))) {
+      if (total(plan) >= target - 120) break;
+      const s = d.s, next = [...plan, item(id, s)];
+      if (room(id, s) && total(next) <= target + 30) { take(id, s); plan.push(next[next.length - 1]); }
     }
     // 3) tempo avanzato: esercizi del gruppo complementare (antagonista), in ordine di rotazione
     if (gk !== 'misto' && total(plan) < target - 180) {
@@ -2041,16 +2130,18 @@ function buildPlan(gk, dk, L = cur.l) {
     }
     // 4) ancora tempo (pochi esercizi disponibili): una serie in più dove il tetto lo consente (max 4)
     for (let guard = 0; guard < 20 && total(plan) < target - 180; guard++) {
-      const x = plan.find(y => y.s < 4 && room(y.id, 1));
+      const cand = needOn() ? plan.slice().sort((a, b) => needP(b.id) - needP(a.id)) : plan;   // v1.69: prima i muscoli più indietro
+      const x = cand.find(y => y.s < 4 && room(y.id, 1));
       if (!x) break;
       take(x.id, 1); x.s++;
       if (total(plan) > target + 60) { x.s--; take(x.id, -1); break; }
     }
-    return setRests(arrangeSetup(plan));   // ordine che evita di rimontare bilanciere e TRX
+    const ord = arrangeSetup(plan);                  // ordine che evita di rimontare bilanciere e TRX
+    return setRests(ssOn() ? pairUp(ord) : ord);     // v1.69: antagonisti vicini per le superserie
   } finally { PLAN_LOAD = null; PLAN_NEED = null; PLAN_DOSE = null; }
 }
 function estimate(plan, warm) {
-  const sec = warm + plan.reduce((a, x) => a + x.s * WORK + (x.s - 1) * x.p + x.R, 0);
+  const sec = warm + plan.reduce((a, x) => a + stepSec(x), 0);
   return Math.round(sec / 60);
 }
 
@@ -2131,7 +2222,8 @@ let hist = { last:{}, sessions:[] };
    pause / rest / warm = tempi scelti nelle Impostazioni (secondi / minuti) */
 const PREF_DEFAULT = { t:0, score:{}, banned:[], pause:30, rest:45, warm:5, vol:2, wv:2, pmode:'auto', wgap:15,
   core:{ on:true, weeks:5, start:0, ids:{} },   // v1.51: esercizi principali fissi per blocchi di settimane
-  prog:true };                                    // v1.51: proposta di aumento del carico   // wgap: secondi per prepararsi tra due movimenti del riscaldamento   // pmode: 'auto' pause per tipo · 'fixed' pause fisse   // vol: 1 basso · 2 medio · 3 alto
+  prog:true,                                      // v1.51: proposta di aumento del carico
+  vt:true, vn:true, ss:true };                    // v1.69: obiettivi a livelli · piano guidato dalle serie mancanti · superserie   // wgap: secondi per prepararsi tra due movimenti del riscaldamento   // pmode: 'auto' pause per tipo · 'fixed' pause fisse   // vol: 1 basso · 2 medio · 3 alto
 function prefs() {   // restituisce sempre lo stesso oggetto, completando i campi mancanti
   if (!hist.prefs) hist.prefs = {};
   // riscaldamento portato a 5′ (movimenti da 30″): applicato una sola volta a impostazioni salvate prima
@@ -2175,7 +2267,22 @@ const secTier = id => Object.entries(musclesOf(id)).reduce((t, [m, w]) => w >= 1
    Scelta: prima i muscoli allenabili (residuo < 20%) con più serie mancanti nella settimana;
    un muscolo In recupero (20–50%) solo se non c'è di meglio; mai un muscolo Affaticato (≥ 50%) nel Misto. */
 const SUPPORT = new Set(['collo', 'tibiali', 'avambracci', 'cuffia', 'serrato', 'flessori', 'gluteo_medio', 'obliqui']);
-const weekTarget = m => SUPPORT.has(m) ? WK_MIN : WK_LO;
+/* v1.69 — OBIETTIVI A LIVELLI (opzione «vt», attiva di default, disattivabile in ⚙ Impostazioni).
+   I muscoli che lavorano soprattutto come secondari nei multiarticolari (trapezi, romboidi e trapezio
+   medio, lombari, adduttori, deltoidi posteriori) hanno come obiettivo 6 serie frazionali invece di 10:
+   ricevono molto lavoro indiretto e la curva dose-risposta ha rendimenti decrescenti, con già 4–6 serie
+   che danno gran parte della crescita (Pelland e coll. 2024/2025). I muscoli grandi restano a 10–20,
+   quelli di supporto a 4. Con l'opzione disattivata vale lo schema precedente (10 per tutti i non di supporto). */
+const MID = new Set(['trapezi', 'romboidi', 'lombari', 'adduttori', 'deltoidi_post']);
+const WK_MID = 6;
+const tiersOn = () => prefs().vt !== false;
+const needOn = () => prefs().vn !== false;
+const ssOn = () => prefs().ss !== false;
+const weekTarget = m => SUPPORT.has(m) ? WK_MIN : tiersOn() && MID.has(m) ? WK_MID : WK_LO;
+/* Bisogno di un muscolo con v serie frazionali nella settimana: serie mancanti all'obiettivo pesate 1,
+   quelle fino a 20 pesate 0,3; per i muscoli di supporto le serie mancanti a 4, pesate 0,5. */
+const needOf = (m, v) => SUPPORT.has(m) ? .5 * Math.max(0, WK_MIN - v)
+  : Math.max(0, weekTarget(m) - v) + .3 * Math.max(0, WK_HI - Math.max(v, weekTarget(m)));
 let PLAN_NEED = null;                       // serie mancanti per muscolo negli ultimi 7 giorni (piano in costruzione)
 let PLAN_DOSE = null;                       // serie frazionali per muscolo negli ultimi 7 giorni
 /* Bisogno di un muscolo (punteggio): serie mancanti al minimo della fascia utile (10) pesate 1,
@@ -2184,8 +2291,7 @@ let PLAN_DOSE = null;                       // serie frazionali per muscolo negl
 function needNow() {
   const now = Date.now(), d = doseBetween(now - 7 * 86400000, now + 1);
   return Object.fromEntries(MUSCLES.map(m => { const v = d[m.k] || 0;
-    return [m.k, SUPPORT.has(m.k) ? .5 * Math.max(0, WK_MIN - v)
-      : Math.max(0, WK_LO - v) + .3 * Math.max(0, WK_HI - Math.max(v, WK_LO))]; }));
+    return [m.k, needOf(m.k, v)]; }));
 }
 // 0 = allenabile (< 20%), 1 = in recupero (20–50%) o già oltre 20 serie nella settimana, 2 = affaticato (≥ 50%)
 const tierOf = id => { const l = primLoad(id), m = primaryOf(id);
@@ -2797,7 +2903,7 @@ function applyEquip(fixed) {   // fixed = Map(esercizio originale → passo già
     const alt = alternatives(x.id, taken, cur.g, cur.l)[0];
     if (alt) out.push({ ...x, id:alt, t:byId[alt].reps, load:loadFor(alt, cur.l), lv:effLevel(alt, cur.l), p:pauseOf(alt), from:x.id });
   }
-  const fin = fixed ? out : arrangeSetup(out);   // a seduta iniziata l'ordine dei passi fatti non cambia
+  const fin = fixed ? out : ssOn() ? pairUp(arrangeSetup(out)) : arrangeSetup(out);   // a seduta iniziata l'ordine dei passi fatti non cambia
   setRests(fin);
   curPlan.splice(0, curPlan.length, ...fin);
   return eqBase.length - out.length;   // esercizi rimasti senza sostituto
@@ -2999,6 +3105,13 @@ function renderSettings() {
     ${P.core.on !== false ? `${ids.length ? `<ul class="set-list">${ids.map(([k, id]) => `<li><span>${byId[id].n} <small>${lab(k)}</small></span></li>`).join('')}</ul>` : '<p class="empty">Gli esercizi principali si fissano con il prossimo piano costruito in sala.</p>'}
     <div class="row"><span class="hint">${end ? `Blocco iniziato il ${fmtDate(c.start)}, finisce il ${fmtDate(+end)}.` : ''}</span><button class="mini-btn" id="set-corereset" type="button">Inizia un nuovo blocco ora</button></div>` : ''}
     <p class="hint"><b>Proposta di aumento del carico (doppia progressione).</b> Dopo l’ultima serie di un esercizio, nel riposo, l’app chiede se hai chiuso tutte le serie al limite alto delle ripetizioni (es. 12 su 10–12) senza dolore. Se rispondi sì, la volta successiva propone in verde un aumento di circa il 2,5–5%: bilanciere +2,5 kg (+5 kg oltre 60 kg), manubri +1 kg per mano fino a 10 kg e poi +2 kg, kettlebell la misura successiva; senza pesi +1–2 ripetizioni o una variante più dura. Se rispondi no, resti allo stesso carico finché non arrivi al limite alto. Aumentare il carico o le ripetizioni porta a una crescita simile (Plotkin e coll., 2022): conta progredire con regolarità; aumenti piccoli proteggono tendini e articolazioni.</p>`; })()}
+    <h3>Volume settimanale e superserie</h3>
+    ${[['vt', 'Obiettivi settimanali a livelli', `<b>Obiettivi a livelli.</b> Nel grafico «Serie settimanali per muscolo» e nella scelta degli esercizi ogni muscolo ha il suo obiettivo: <b>10–20 serie</b> per i muscoli grandi (pettorali, dorsali, deltoidi, quadricipiti, glutei, femorali, bicipiti, tricipiti, polpacci, addominali); <b>almeno ${WK_MID}</b> per trapezi, romboidi, lombari, adduttori e deltoidi posteriori, che lavorano molto come secondari nei multiarticolari; <b>almeno ${WK_MIN}</b> per i muscoli di supporto. La crescita sale con le serie ma con rendimenti decrescenti: già 4–6 serie a settimana danno gran parte del risultato (Pelland e coll. 2024). Disattivata: 10 serie per tutti i muscoli non di supporto.`],
+      ['vn', 'Piano guidato dalle serie mancanti', `<b>Piano guidato dalle serie mancanti.</b> Il tempo che avanza (per esempio grazie alle superserie) va prima ai muscoli più indietro sull’obiettivo della settimana: nel Misto con 1–2 esercizi in più, in tutti i set con una serie in più (massimo 4); se il tempo non basta esce l’esercizio del muscolo che ne ha meno bisogno (mai un esercizio principale fisso). Il Misto ha un posto in più per i <b>curl</b>, perché finora nessun posto aveva i bicipiti come muscolo principale. Nei «Prossimi allenamenti» il set di un giorno privilegia i muscoli rimasti indietro anche la settimana prima e una riga dice quante serie mancano per raggiungere gli obiettivi della settimana. I limiti di fatica e di recupero non cambiano.`],
+      ['ss', 'Superserie tra muscoli antagonisti', `<b>Superserie.</b> Due esercizi di muscoli opposti (petto/schiena, spinta/tirata delle spalle, bicipiti/tricipiti, quadricipiti/femorali, addome/lombari) si alternano: serie del primo, ${SS_TRANS}″ per cambiare, serie del secondo, pausa del giro e si ricomincia. Ogni muscolo riposa mentre lavora l’altro, quindi il recupero resta pieno, ma la seduta dura circa il 20% in meno per coppia: nello stesso tempo entrano più serie. Le superserie antagoniste mantengono ripetizioni e volume delle serie tradizionali (Robbins e coll. 2010; Paz e coll. 2017). Si accoppiano esercizi con lo stesso numero di serie (o una di differenza: l’ultima si fa da sola), mai due esercizi col bilanciere; i multiarticolari pesanti e i salti restano da soli. In seduta il passaggio all’altro esercizio è automatico.`]]
+      .map(([k, l, txt]) => `<div class="opt-row"><label for="set-${k}">${l}<select id="set-${k}" data-opt="${k}"><option value="1"${P[k] !== false ? ' selected' : ''}>Attiva</option><option value="0"${P[k] === false ? ' selected' : ''}>Disattiva</option></select></label>
+        <button class="info-i" type="button" data-info="${k}" aria-expanded="false" aria-controls="info-${k}" title="Informazioni">i</button></div>
+        <p class="hint" id="info-${k}" hidden>${txt}</p>`).join('')}
     <h3>Esercizi esclusi</h3>
     ${banned.length ? `<ul class="set-list">${banned.map(id => `<li><span>${byId[id].n} <small>${G[byId[id].g].n}</small></span><button class="mini-btn" data-unban="${id}">Torna a proporlo</button></li>`).join('')}</ul>`
       : '<p class="empty">Nessun esercizio escluso.</p>'}
@@ -3029,6 +3142,14 @@ function renderSettings() {
   if (sw) sw.onchange = () => { P.core.weeks = +sw.value; savePrefs(); renderSettings(); };
   if (sp) sp.onchange = () => { P.prog = sp.value === '1'; savePrefs(); renderSettings(); renderPick(); };
   if (sr) sr.onclick = () => { P.core.start = Date.now(); P.core.ids = {}; savePrefs(); renderPick(true); renderSettings(); toast('Nuovo blocco: gli esercizi principali si fissano con il prossimo piano'); };
+  // v1.69: opzioni del volume settimanale e delle superserie, con la «i» informativa
+  el.querySelectorAll('[data-opt]').forEach(sel => sel.onchange = () => {
+    P[sel.dataset.opt] = sel.value === '1'; savePrefs(); getPlan(true); renderPick(true); renderCards(); renderSettings();
+    safely('andamento', () => { if (typeof renderTrend === 'function') renderTrend(); });
+    toast(`${sel.closest('label').firstChild.textContent.trim()}: ${sel.value === '1' ? 'attivata' : 'disattivata'}`);
+  });
+  el.querySelectorAll('[data-info]').forEach(b => b.onclick = () => {
+    const t = el.querySelector('#info-' + b.dataset.info), open = t.hidden; t.hidden = !open; b.setAttribute('aria-expanded', String(open)); });
   safely('diagnostica', renderDiag);
   el.querySelector('#bk-json').onclick = exportJson;
   el.querySelector('#bk-xlsx').onclick = exportXlsx;
@@ -3586,7 +3707,8 @@ const Player = {
     return { v:1, savedAt:Date.now(), gk:this.gk, dk:this.dk, x:cur.x || 0, lv:this.lv, m:this.m, noEq:cur.noEq || [],
       title:this.title, steps:this.steps, i:this.i, done:this.done, phase:this.phase,
       plan:curPlan, eqBase, t0:this.t0, setTimes:this.setTimes,
-      doneIds:this.doneIds, weights:this.weights, sesT:this.sesT, sid:this.sid, lock:this.lock, back:this.back, doneBy:this.doneBy };
+      doneIds:this.doneIds, weights:this.weights, sesT:this.sesT, sid:this.sid, lock:this.lock, back:this.back, doneBy:this.doneBy,
+      ssTo:this.ssTo == null ? null : this.ssTo };
   },
   persist(now) {
     if (this.el.hidden || this.phase === 'end' || !this.steps) return;
@@ -3608,6 +3730,13 @@ const Player = {
       sid:s.sid || 's' + s.savedAt, lock:s.lock || 0, back:s.back || null, doneBy:{ ...(s.doneBy || {}) } });
     diag('info', 'ripresa seduta', { fase:s.phase, passo:s.i, serie:s.done, fatti:s.doneIds });
     if (s.phase === 'restEx') { this.i = Math.min(this.i + 1, this.steps.length); this.done = 0; }
+    /* v1.69: pausa di una superserie (verso l'altro esercizio della coppia): si riparte dall'altro esercizio */
+    this.ssTo = null;
+    if (s.phase === 'restEx' && this.steps[this.i] && this.steps[this.i].ss === 2 && (this.doneBy[this.i] || 0) >= this.steps[this.i].s) this.i = Math.min(this.i + 1, this.steps.length);
+    if (s.phase === 'rest' && s.ssTo != null && this.steps[s.ssTo]) {
+      this.doneBy[this.i] = this.done; this.i = s.ssTo;
+      const prima = this.doneBy[this.i] || 0, st = this.steps[this.i]; this.done = prima < st.s ? prima : 0;
+    }
     this.phase = s.phase === 'setup' ? 'setup' : this.i >= this.steps.length ? 'end' : 'idle';
     try { localStorage.setItem('gym-sel', JSON.stringify(cur)); } catch (e) {}
     hideResume();
@@ -3625,7 +3754,7 @@ const Player = {
   },
   remaining() {
     const W = this.workSec(), now = Date.now();
-    const full = x => x.type === 'warm' ? x.sec : x.s * W + (x.s - 1) * x.p + x.R;   // durata intera di un passo
+    const full = x => x.type === 'warm' ? x.sec : stepSec(x, W);   // durata intera di un passo (v1.69: superserie comprese)
     let sec = 0;
     const s = this.step();
     if (!s) return 0;
@@ -3691,6 +3820,7 @@ const Player = {
   step() { return this.steps[this.i]; },
   go(delta) {
     Timer.stop();
+    this.ssTo = null;   // v1.69: la pausa verso l'altro esercizio della superserie finisce con il cambio di passo
     if (document.activeElement && this.el.contains(document.activeElement)) document.activeElement.blur();   // chiude la tastiera
     const from = this.i, wasEnd = this.phase === 'end';
     this.doneBy = this.doneBy || {};
@@ -3713,8 +3843,19 @@ const Player = {
   /* v1.45: un esercizio non completato (anche con 0 serie) si salta solo confermando
      con il pulsante centrale della finestra "Saltare l'esercizio?". La finestra dice
      quante serie sono state fatte e da quanto tempo l'esercizio è iniziato. */
+  /* v1.69 — superserie: l'altro esercizio della coppia (indice nei passi) e se ha ancora serie da fare */
+  partner(k = this.i) {
+    const x = this.steps[k]; if (!x || x.type !== 'ex' || !x.ss) return -1;
+    const j = x.ss === 1 ? k + 1 : k - 1, y = this.steps[j];
+    return y && y.type === 'ex' && y.ss === (x.ss === 1 ? 2 : 1) ? j : -1;
+  },
+  setsLeft(k) { const x = this.steps[k]; return x ? x.s - (k === this.i ? this.done : ((this.doneBy || {})[k] || 0)) : 0; },
   nextStep() {
     const s = this.step();
+    // v1.69: durante il cambio o la pausa di una superserie «Esercizio succ.» porta subito all'altro esercizio della coppia
+    if (this.ssTo != null && this.phase === 'rest') return this.go(this.ssTo - this.i);
+    // v1.69: A completo e B (la coppia) già completo → si salta oltre B
+    if (s && s.type === 'ex' && s.ss === 1 && this.phase === 'restEx' && this.partner() > 0 && this.setsLeft(this.i + 1) <= 0) return this.go(2);
     const completo = !s || s.type !== 'ex' || this.phase === 'restEx' || this.done >= s.s || (this.doneBy && this.doneBy[this.i] >= s.s);
     if (completo) return this.go(1);
     const sec = Math.round((Date.now() - (this.stepAt || Date.now())) / 1000);
@@ -3740,7 +3881,8 @@ const Player = {
   // esercizi lasciati indietro senza completarli: si possono riprendere dal pulsante
   skippedList() {
     return (this.steps || []).map((x, k) => ({ x, k }))
-      .filter(({ x, k }) => x.type === 'ex' && k < this.i && ((this.doneBy || {})[k] || 0) < x.s && !(this.doneIds || []).includes(x.id));
+      .filter(({ x, k }) => x.type === 'ex' && k < this.i && ((this.doneBy || {})[k] || 0) < x.s && !(this.doneIds || []).includes(x.id)
+        && !(k === this.partner() && this.phase !== 'end'));   // v1.69: l'esercizio A di una superserie in corso non è «saltato»
   },
   tap() {
     const s = this.step();
@@ -3778,9 +3920,25 @@ const Player = {
     diag('info', 'serie fatta', { es:s.id, serie:this.done, di:s.s, passo:this.i, di_passi:this.steps.length });
     addWork(this.sid + '|' + s.id, s.id, s.s);   // serie fatta → carico muscolare
     if (this.done >= s.s && !this.doneIds.includes(s.id)) { this.doneIds.push(s.id); markDone(s.id); safely('tap: cronologia', () => this.log()); }  // esercizio completato → memoria e cronologia
+    /* v1.69 — SUPERSERIE. Dopo una serie di A: 15″ e si passa a B (se B ha serie da fare).
+       Dopo una serie di B: pausa del giro e si torna ad A (se A ha serie da fare).
+       Se l'altro esercizio è finito si prosegue come una serie normale. */
+    const pj = this.partner();
+    if (pj >= 0 && this.setsLeft(pj) > 0) {
+      this.ssTo = pj; this.phase = 'rest';
+      const sec = s.ss === 1 ? SS_TRANS : s.p;
+      diag('info', 'superserie', { da:s.id, a:this.steps[pj].id, secondi:sec });
+      this.runTimer(sec, 'var(--hi)', () => this.go(pj - this.i));
+      return this.render();
+    }
     if (this.done < s.s) {
       this.phase = 'rest';
-      this.runTimer(s.p, 'var(--hi)', () => { this.phase = 'idle'; this.setStart = Date.now(); this.render(); });
+      this.runTimer(s.ss === 1 ? pauseOf(s.id) : s.p, 'var(--hi)', () => { this.phase = 'idle'; this.setStart = Date.now(); this.render(); });
+    } else if (s.ss === 1 && pj > 0 && this.i + 2 <= this.steps.length) {   // A finito e B già finito: si va oltre B
+      const after = this.steps[this.i + 1];
+      if (this.i + 1 === this.steps.length - 1 || !after.R) { this.go(2); return; }
+      this.phase = 'restEx';
+      this.runTimer(after.R, 'var(--rest)', () => this.go(2));
     } else if (this.i === this.steps.length - 1 || !s.R) {
       this.go(1); return;
     } else {
@@ -3848,7 +4006,9 @@ const Player = {
       return;
     }
 
-    const nextStep = this.steps[this.i + 1];
+    // v1.69: se l'esercizio A di una superserie è finito insieme a B, il prossimo è quello dopo B
+    const skipB = s && s.type === 'ex' && s.ss === 1 && this.partner() > 0 && this.setsLeft(this.i + 1) <= 0 && this.phase === 'restEx';
+    const nextStep = this.steps[this.i + (skipB ? 2 : 1)];
     const nextName = !nextStep ? 'fine allenamento' : nextStep.type === 'warm' ? nextStep.w.n : byId[nextStep.id].n;
     let body, big, status;
     if (s.type === 'warm') {
@@ -3870,7 +4030,8 @@ const Player = {
          scheda dettagliata, cadenza, sostituzione e cambio esercizio sono sotto «⋯ Altro» */
       body = `<div class="stage-btn" data-a="detail" data-id="${e.id}" title="Apri la scheda dettagliata">${stageHtml(e)}</div><h2>${e.n}</h2>
         ${isFree() && BWNOTE[e.id] ? `<div class="note">${BWNOTE[e.id]}</div>` : ''}
-        <div class="pl-target"><b>${s.s} serie × ${s.t}</b>${s.load ? ` · <span class="load lv-${s.lv}">${s.load}</span>` : ''} · pausa ${fmt(s.p)}${s.R ? ` · riposo ${fmt(s.R)}` : ''}${lastWeight(s.id) ? ` · ultima volta <b>${esc(lastWeight(s.id))}</b>` : ''}${progHtml(s.id)}</div>
+        ${this.partner() >= 0 ? `<div class="ss-tag">⇄ Superserie con <b>${esc(byId[this.steps[this.partner()].id].n)}</b> · ${s.ss === 1 ? `dopo ogni serie ${SS_TRANS}″ e passi all’altro` : `dopo ogni serie pausa ${fmt(s.p)} e torni al primo`}</div>` : ''}
+        <div class="pl-target"><b>${s.s} serie × ${s.t}</b>${s.load ? ` · <span class="load lv-${s.lv}">${s.load}</span>` : ''}${s.ss === 1 ? '' : ` · pausa ${fmt(s.p)}`}${s.R && s.ss !== 1 ? ` · riposo ${fmt(s.R)}` : ''}${lastWeight(s.id) ? ` · ultima volta <b>${esc(lastWeight(s.id))}</b>` : ''}${progHtml(s.id)}</div>
         ${this.rampNote(s)}${painNote(s.id)}
         <div class="dots" aria-label="Serie fatte: ${this.done} di ${s.s}">${Array.from({ length:s.s }, (_, k) => `<i class="${k < this.done ? 'on' : ''}"></i>`).join('')}</div>
         ${this.moreHtml('ex', '⋯ Altro', `<div class="pl-detail"><button class="btn" data-a="detail" data-id="${e.id}">ⓘ Scheda dettagliata</button></div>
@@ -3878,7 +4039,16 @@ const Player = {
           <div class="pl-tempo">Cadenza: ${TEMPO[kindOf(s.id)]} · ${RIR[kindOf(s.id)]}</div>
           ${this.phase === 'idle' && this.done === 0 ? `<div class="pl-swap"><span class="score s${scoreOf(s.id)}">score ${scoreOf(s.id)}/10</span><button class="mini-btn" data-a="swap">⇄ Cambia esercizio</button></div>` : ''}`)}`;
       if (this.phase === 'idle') { big = { t:'Serie fatta', s:`serie ${this.done + 1} di ${s.s}`, dis:false }; status = `Esegui la serie ${this.done + 1} di ${s.s}`; }
-      if (this.phase === 'rest') { big = { t:fmt(Timer.left() || s.p), s:'Pausa', dis:true }; status = `Prossima: serie ${this.done + 1} di ${s.s}`; }
+      if (this.phase === 'rest' && this.ssTo == null) { big = { t:fmt(Timer.left() || s.p), s:'Pausa', dis:true }; status = `Prossima: serie ${this.done + 1} di ${s.s}`; }
+      if (this.phase === 'rest' && this.ssTo != null && this.steps[this.ssTo]) {   // v1.69: superserie, verso l'altro esercizio
+        const o = this.steps[this.ssTo], ox = byId[o.id], on = this.ssTo === this.i ? this.done : ((this.doneBy || {})[this.ssTo] || 0);
+        body = `<div class="label up">Superserie · ${s.ss === 1 ? 'passa a' : 'torna a'}</div><div class="stage-btn" data-a="detail" data-id="${ox.id}">${stageHtml(ox)}</div><h2>${ox.n}</h2>
+          <div class="pl-target"><b>serie ${on + 1} di ${o.s} × ${o.t}</b>${o.load ? ` · <span class="load lv-${o.lv}">${o.load}</span>` : ''}${lastWeight(o.id) ? ` · ultima volta <b>${esc(lastWeight(o.id))}</b>` : ''}</div>
+          <div class="dots" aria-label="${esc(e.n)}: serie fatte ${this.done} di ${s.s}">${Array.from({ length:s.s }, (_, k) => `<i class="${k < this.done ? 'on' : ''}"></i>`).join('')}</div>
+          <p class="hint">${esc(e.n)}: ${this.done} di ${s.s} serie fatte</p>`;
+        big = { t:fmt(Timer.left() || (s.ss === 1 ? SS_TRANS : s.p)), s:s.ss === 1 ? 'Cambio' : 'Pausa del giro', dis:true };
+        status = s.ss === 1 ? `Serie fatta · tra poco ${ox.n}` : `Giro fatto · si torna a ${ox.n}`;
+      }
       if (this.phase === 'restEx') {
         // Durante il riposo mostriamo già il prossimo esercizio, per prepararsi
         const nx = byId[nextStep.id];
@@ -4549,20 +4719,27 @@ function weekHtml() {
     title = `${trendWeek ? 'Settimana scorsa' : 'Questa settimana'} · ${f(a)} – ${f(a + 6 * DAY)}${trendWeek ? '' : ' (in corso)'}`;
   }
   const max = Math.max(24, ...Object.values(dose)) , pc = v => `${Math.min(100, v / max * 100)}%`;
-  const st = v => v < WK_MIN ? 'sotto il minimo utile' : v < WK_LO ? 'sotto la fascia utile' : v <= WK_HI ? 'nella fascia utile' : 'sopra la fascia: più fatica che crescita';
+  const tiers = tiersOn();   // v1.69: obiettivi a livelli (opzione in ⚙ Impostazioni)
+  const st = (v, k) => !tiers ? (v < WK_MIN ? 'sotto il minimo utile' : v < WK_LO ? 'sotto la fascia utile' : v <= WK_HI ? 'nella fascia utile' : 'sopra la fascia: più fatica che crescita')
+    : v > WK_HI ? 'sopra la fascia: più fatica che crescita' : v >= WK_LO ? 'nella fascia ottimale'
+    : v >= weekTarget(k) ? `obiettivo raggiunto (${weekTarget(k)})` : v < WK_MIN && weekTarget(k) > WK_MIN ? `sotto il minimo utile · obiettivo ${weekTarget(k)}` : `sotto l’obiettivo (${weekTarget(k)})`;
   const rows = MUSCLES.map(m => ({ ...m, v:dose[m.k] })).sort((a, b) => b.v - a.v);
+  const under = rows.filter(m => m.v < weekTarget(m.k));
   const fmt1 = v => String(Math.round(v * 10) / 10).replace('.', ',');
   const chip = (v, l) => `<button class="chip" data-wk="${v}" aria-pressed="${trendWeek === v}">${l}</button>`;
   return `<div class="tr-card"><h3>Serie settimanali per muscolo</h3>
-    <p class="hint">Serie efficaci: 1 per il muscolo principale dell’esercizio, ½ per i secondari. La banda chiara è la fascia utile per la crescita (10–20 serie a settimana); la linea verticale è il minimo utile (circa 4).</p>
+    <p class="hint">Serie efficaci: 1 per il muscolo principale dell’esercizio, ½ per i secondari. ${tiers
+      ? `La banda chiara è la fascia ottimale (10–20 serie a settimana); la linea verticale su ogni barra è l’<b>obiettivo di quel muscolo</b>: 10 per i muscoli grandi, ${WK_MID} per trapezi, romboidi, lombari, adduttori e deltoidi posteriori, ${WK_MIN} per i muscoli di supporto (opzione «Obiettivi a livelli» in Impostazioni).`
+      : 'La banda chiara è la fascia utile per la crescita (10–20 serie a settimana); la linea verticale è il minimo utile (circa 4).'}</p>
     <div class="row">${chip(0, 'Questa settimana')}${chip(1, 'Settimana scorsa')}${chip('avg', 'Media 4 settimane')}</div>
-    <div class="label">${title}</div>
+    <div class="label">${title}${tiers ? ` · <b>${under.length ? (() => { const sp = under.filter(m => SUPPORT.has(m.k)).length, mn = under.length - sp;
+      return `sotto l’obiettivo: ${mn} muscol${mn === 1 ? 'o' : 'i'} da far crescere${sp ? ` e ${sp} di supporto` : ''}`; })() : 'tutti gli obiettivi raggiunti'}</b>` : ''}</div>
     <div class="wk-axis"><span></span><div>${[0, WK_MIN, WK_LO, WK_HI].map(v => `<span style="left:${pc(v)}">${v}</span>`).join('')}</div><span></span></div>
     <ul class="wk">${rows.map(m => `<li title="${m.n}: ${fmt1(m.v)} serie efficaci">
       <b>${m.n}</b>
       <span class="wk-track"><span class="wk-band" style="left:${pc(WK_LO)};width:calc(${pc(WK_HI)} - ${pc(WK_LO)})"></span>
-        <span class="wk-min" style="left:${pc(WK_MIN)}"></span>${m.v > 0 ? `<span class="wk-bar" style="width:${pc(m.v)}"></span>` : ''}</span>
-      <span class="wk-val">${fmt1(m.v)}</span><span class="wk-st">${st(m.v)}</span></li>`).join('')}</ul></div>`;
+        <span class="wk-min" style="left:${pc(tiers ? weekTarget(m.k) : WK_MIN)}"></span>${m.v > 0 ? `<span class="wk-bar" style="width:${pc(m.v)}"></span>` : ''}</span>
+      <span class="wk-val">${fmt1(m.v)}</span><span class="wk-st">${st(m.v, m.k)}</span></li>`).join('')}</ul></div>`;
 }
 
 /* ---------- Grafico B: modello forma/fatica (Banister, 1975) ----------
@@ -4708,7 +4885,7 @@ function mixDoseAt(dk, L, d, extra) {
     PLAN_LOAD = Object.fromEntries(Object.entries(L).map(([m, p]) => [m, { p }]));
     PLAN_DOSE = d;
     PLAN_NEED = Object.fromEntries(MUSCLES.map(({ k }) => { const v = d[k] || 0;   // stessa formula di needNow()
-      return [k, SUPPORT.has(k) ? .5 * Math.max(0, WK_MIN - v) : Math.max(0, WK_LO - v) + .3 * Math.max(0, WK_HI - Math.max(v, WK_LO))]; }));
+      return [k, needOf(k, v)]; }));
     const last = { ...(hist.last || {}) };   // rotazione: gli esercizi messi nei giorni precedenti del piano contano come fatti
     for (const s of extra) for (const id of s.ids || []) last[id] = Math.max(last[id] || 0, s.t);
     hist.last = last;
@@ -4721,6 +4898,9 @@ function mixDoseAt(dk, L, d, extra) {
 function pickGroup(dk, t, extra) {   // il set migliore per quel giorno, o null
   const L = loadsAtTime(extra, t), d = doseBetween(t - 7 * DAY, t);
   for (const s of extra) if (s.t >= t - 7 * DAY && s.t < t) for (const [m, v] of Object.entries(s.m)) d[m] = (d[m] || 0) + v;
+  // v1.69: con l'opzione «Piano guidato» pesa di più (×1,5) il muscolo rimasto sotto obiettivo anche nei 7 giorni prima
+  const d2 = needOn() ? doseBetween(t - 14 * DAY, t - 7 * DAY) : null;
+  if (d2) for (const s of extra) if (s.t >= t - 14 * DAY && s.t < t - 7 * DAY) for (const [m, v] of Object.entries(s.m)) d2[m] = (d2[m] || 0) + v;
   let best = null;
   for (const g of GROUPS) {
     if (SHORT_ONLY.has(g.k) && +dk > 30) continue;
@@ -4732,7 +4912,8 @@ function pickGroup(dk, t, extra) {   // il set migliore per quel giorno, o null
       if (v >= 2 && L[mu] >= FATIGUED) bad = true;
       if (L[mu] >= READY) rec += v;
       const target = weekTarget(mu), miss = Math.max(0, target - (d[mu] || 0));
-      gain += (L[mu] >= READY ? .3 : 1) * Math.min(v, miss) * (SUPPORT.has(mu) ? .5 : 1);   // serie che servono davvero
+      const lag = d2 && miss > 0 && (d2[mu] || 0) < target ? 1.5 : 1;
+      gain += (L[mu] >= READY ? .3 : 1) * Math.min(v, miss) * (SUPPORT.has(mu) ? .5 : 1) * lag;   // serie che servono davvero
     }
     if (bad || rec / tot > .25) continue;
     if (!best || gain > best.gain) best = { k:g.k, gain, m, ids:mix ? mix.ids : [] };
@@ -4784,6 +4965,19 @@ function planNext(S) {
   }
   return { days:[], base, now:last, Lavg, none:sim(Array(PLAN_DAYS).fill('0'))[PLAN_DAYS - 1], doneL, doneE, gymToday, empty:true };
 }
+/* v1.69 — quante serie mancano agli obiettivi della settimana (lunedì–domenica), contando le serie già
+   fatte e quelle dei giorni del piano che cadono in questa settimana. Una serie reale vale 1 per il muscolo
+   principale: le serie mancanti ai muscoli sotto obiettivo sono circa le serie reali da aggiungere. */
+function weekGapHtml(P, fmt1) {
+  const now = Date.now(), ws = weekStart(now), we = ws + 7 * DAY, d = doseBetween(ws, now + 1);
+  for (const x of P.days) if (x.dk !== '0' && x.t < we && x.m) for (const [m, v] of Object.entries(x.m)) d[m] = (d[m] || 0) + v;
+  const miss = MUSCLES.filter(m => !SUPPORT.has(m.k)).map(m => ({ ...m, v:Math.max(0, weekTarget(m.k) - (d[m.k] || 0)) })).filter(m => m.v >= .5)
+    .sort((a, b) => b.v - a.v);
+  const tot = miss.reduce((a, m) => a + m.v, 0);
+  if (!miss.length) return `<p class="hint"><b>Obiettivi della settimana:</b> con le sedute fatte e quelle proposte li raggiungi tutti.</p>`;
+  const min = Math.max(5, Math.round(tot * (ssOn() ? 95 : 115) / 60 / 5) * 5);   // secondi per serie con pause e cambi (stima)
+  return `<p class="hint"><b>Obiettivi della settimana:</b> con le sedute fatte e quelle proposte fino a domenica mancano circa <b>${Math.ceil(tot)} serie</b>, soprattutto a ${miss.slice(0, 4).map(m => `${m.n} (${fmt1(m.v)})`).join(', ')}: circa <b>${min}′ di allenamento in più</b>${ssOn() ? ' con le superserie' : ''}, oppure una seduta più lunga al posto di una corta. Il piano non li aggiunge da solo per non superare il limite di fatica: decidi tu se e quando.</p>`;
+}
 function planHtml(P, B, fmt1) {
   if (!P) return '';
   const dayLbl = t => { const diff = Math.round((dayStart(t) - dayStart(Date.now())) / DAY);
@@ -4817,6 +5011,7 @@ function planHtml(P, B, fmt1) {
       <span class="p5-what">${what}</span>
       <span class="p5-why">${why}</span>
       <span class="p5-num">Forma ${fmt1(d.F)} · Fatica ${fmt1(d.A)}</span></li>`; }).join('')}</ol>
+    ${needOn() ? weekGapHtml(P, fmt1) : ''}
     <p class="hint">È una proposta del modello, non una prescrizione: il giorno stesso vale il piano dell’app (che rilegge recupero dei muscoli e dolori) e come ti senti. Se salti un giorno o fai un’attività esterna, il piano si ricalcola alla prossima apertura.</p>`}</div>`;
 }
 /* v1.58 — scheda «Prossimi allenamenti»: piano dei prossimi 5 giorni con le indicazioni tratte dalle giornate più efficaci */
