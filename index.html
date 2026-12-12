@@ -253,9 +253,11 @@ footer{margin-top:32px;color:var(--muted);font-size:.85rem;max-width:72ch;displa
 footer a{color:var(--accent)}
 /* Barra tempo di sessione: trascorso dall'avvio + ora di fine prevista.
    Durante pause e riposi diventa grande, per leggerla da lontano. */
-.pl-clock{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+.pl-clock{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
 .pl-clock div{display:grid}
 .pl-clock div+div{text-align:right}
+.pl-clock div.now{text-align:center}   /* v1.70: ora attuale al centro del riquadro dei tempi */
+.pl-clock.big-clock div.now b{font-size:clamp(1.5rem,7vw,2rem)}
 .pl-clock b{font-family:var(--f-display);font-weight:700;font-size:1.35rem;line-height:1.1;font-variant-numeric:tabular-nums}
 .pl-clock.big-clock{border-color:var(--ink);padding:10px 14px}
 .pl-clock.big-clock b{font-size:clamp(2rem,10vw,2.8rem)}
@@ -479,7 +481,7 @@ small.comp{color:var(--accent);font-weight:600}
 <div class="panel" id="panel" hidden role="dialog" aria-modal="true" aria-label="Impostazioni e andamento">
   <div class="pn">
     <div class="pn-top"><h2>Impostazioni e andamento</h2><button class="btn primary" id="pn-close" type="button">✕ Chiudi</button></div>
-    <p class="ver" id="app-ver">Versione 1.69 · in produzione dal 12/12/2026 · <span id="mem-pn"></span></p>
+    <p class="ver" id="app-ver">Versione 1.70 · in produzione dal 12/12/2026 · <span id="mem-pn"></span></p>
     <div class="pn-tabs" role="tablist">
       <button class="tab" role="tab" data-tab="trend" aria-pressed="true">Andamento</button>
       <button class="tab" role="tab" data-tab="next" aria-pressed="false">Prossimi allenamenti</button>
@@ -492,7 +494,7 @@ small.comp{color:var(--accent);font-weight:600}
     <div class="pn-pane" data-pane="ext" hidden><div id="ext-body"></div></div>
     <div class="pn-pane settings" data-pane="set" hidden><div id="settings-body"></div></div>
     <div class="pn-pane" data-pane="guide" hidden>
-    <p class="ver">Schede Sala Fitness · versione 1.69 · in produzione dal 12/12/2026. Foto: <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">free-exercise-db</a> (pubblico dominio); dove la foto usa un attrezzo diverso dal tuo, la scheda indica come adattarlo. L’app si mette a schermo intero (senza le barre del browser e di Claude) al primo tocco sulla pagina, se il browser lo consente; il pulsante ✕ accanto a ⚙ serve per uscire, e ⛶ per rientrare. Nell’app installata, per chiuderla usa il gesto Indietro dalla pagina iniziale (l’icona ⏻ lo ricorda: Android non permette a un’app web di chiudersi da sola). Il simbolo ☀ accanto a ⚙ indica lo schermo tenuto acceso, ☾ che non lo è ancora (tocca la pagina). Il numero dopo il punto sale a ogni pubblicazione; le modifiche sono descritte nel registro della Documentazione.</p>
+    <p class="ver">Schede Sala Fitness · versione 1.70 · in produzione dal 12/12/2026. Foto: <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">free-exercise-db</a> (pubblico dominio); dove la foto usa un attrezzo diverso dal tuo, la scheda indica come adattarlo. L’app si mette a schermo intero (senza le barre del browser e di Claude) al primo tocco sulla pagina, se il browser lo consente; il pulsante ✕ accanto a ⚙ serve per uscire, e ⛶ per rientrare. Nell’app installata, per chiuderla usa il gesto Indietro dalla pagina iniziale (l’icona ⏻ lo ricorda: Android non permette a un’app web di chiudersi da sola). Il simbolo ☀ accanto a ⚙ indica lo schermo tenuto acceso, ☾ che non lo è ancora (tocca la pagina). Il numero dopo il punto sale a ogni pubblicazione; le modifiche sono descritte nel registro della Documentazione.</p>
     <details class="guide" id="guide">
       <summary>Istruzioni</summary>
       <h4>Scegliere l’allenamento</h4>
@@ -712,6 +714,7 @@ window.addEventListener('error', ev => diagErr('errore pagina', ev.error || ev.m
    "avvio pagina"). Ora ogni finestra aperta aggiunge un passo alla cronologia del browser:
    - Indietro chiude la scheda di dettaglio o il pannello;
    - durante la seduta Indietro non esce: avvisa di usare Chiudi.
+   v1.70 — Seduta: ora attuale al centro del riquadro dei tempi, tra «Trascorso» e «Fine prevista».
    v1.69 — Volume settimanale: tre opzioni attive di default e disattivabili in ⚙ Impostazioni (con «i» informativa):
    obiettivi a livelli (10 muscoli grandi, 6 trapezi/romboidi/lombari/adduttori/deltoidi posteriori, 4 supporto);
    piano guidato dalle serie mancanti (tempo avanzato ai muscoli indietro, posto «curl» nel Misto, set dei prossimi giorni
@@ -787,7 +790,7 @@ window.addEventListener('popstate', () => {
 
 window.addEventListener('unhandledrejection', ev => diagErr('promessa rifiutata', ev.reason));
 /* Versione dell'app: "1.N", con N = numero progressivo della pubblicazione; data = messa in produzione */
-const APP_VERSION = '1.69', APP_RELEASE = '2026-12-12';
+const APP_VERSION = '1.70', APP_RELEASE = '2026-12-12';
 /* v1.63 — APP INSTALLABILE (PWA). La stessa pagina gira su claude.ai e come app installata dal sito
    GitHub Pages (riconosciuta dal manifest nel <head>). Nell'app installata: niente account Claude
    (dati nel telefono, con backup in Impostazioni), funzionamento offline con il service worker sw.js,
@@ -3782,7 +3785,9 @@ const Player = {
     const fine = Date.now() + this.remaining() * 1000;
     const limite = this.t0 ? this.t0 + totMin(this.dk) * 60000 : 0;
     const cls = !limite ? '' : Math.floor(fine / 60000) <= Math.floor(limite / 60000) ? 'end-ok' : 'end-late';
+    // v1.70: al centro l'ora attuale (si aggiorna ogni secondo con il resto del riquadro)
     return `<div><span class="label">Trascorso</span><b>${this.t0 ? mmss : '—'}</b></div>
+      <div class="now"><span class="label">Ora</span><b>${hhmm(Date.now())}</b></div>
       <div><span class="label">Fine prevista${limite ? ` · entro ${hhmm(limite)}` : ''}</span><b class="${cls}">${hhmm(fine)}</b></div>`;
   },
   updateClock() {
