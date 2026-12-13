@@ -328,6 +328,18 @@ small.comp{color:var(--accent);font-weight:600}
 .pz-box{display:grid;gap:6px}.pz-l{font-size:.88rem;font-weight:600}
 .pz-row{display:flex;flex-wrap:wrap;gap:6px}.pz-row .chip.pz{padding:7px 10px;font-size:.85rem}
 .chip.pz[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+/* v1.72 — scheda Dolori: mappa del corpo e possibili cause */
+.pz-view{display:flex;gap:6px;justify-content:center;margin:6px 0}
+.pz-map{display:flex;justify-content:center}.pz-map svg{width:100%;max-width:260px;height:auto;display:block;touch-action:manipulation}
+.pzm{fill:var(--mus);stroke:var(--surface);stroke-width:1.2;cursor:pointer;transition:fill .2s}
+.pzm:focus{outline:none}.pzm:focus-visible{stroke:var(--ink);stroke-width:2.4}
+.pzm.on{fill:var(--load);stroke:var(--ink);stroke-width:1.8}
+.pz-side{font:700 12px var(--f-body);fill:var(--muted)}
+.pz-sel{text-align:center;margin:6px 0}.pz-list summary{cursor:pointer;font-weight:600;margin:6px 0}
+.pt-ex{list-style:none;margin:6px 0;padding:0;display:grid;gap:6px}
+.pt-ex li{display:grid;gap:4px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.pt-chk{display:flex;gap:8px;align-items:center;font-weight:600}.pt-chk input{width:20px;height:20px;flex:none}
+.pt-zone{color:var(--load);font-weight:700}
 .hint{font-size:.82rem;color:var(--muted);font-weight:400;margin:0}
 .pf-ok{font-size:.82rem;color:var(--ok)}
 .ai{display:grid;gap:4px;text-align:left;border-left:4px solid var(--ok);padding:8px 12px;background:var(--surface);border-radius:8px}
@@ -486,12 +498,13 @@ small.comp{color:var(--accent);font-weight:600}
 <div class="panel" id="panel" hidden role="dialog" aria-modal="true" aria-label="Impostazioni e andamento">
   <div class="pn">
     <div class="pn-top"><h2>Impostazioni e andamento</h2><button class="btn primary" id="pn-close" type="button">✕ Chiudi</button></div>
-    <p class="ver" id="app-ver">Versione 1.71 · in produzione dal 12/12/2026 · <span id="mem-pn"></span></p>
+    <p class="ver" id="app-ver">Versione 1.72 · in produzione dal 13/12/2026 · <span id="mem-pn"></span></p>
     <div class="pn-tabs" role="tablist">
       <button class="tab" role="tab" data-tab="trend" aria-pressed="true">Andamento</button>
       <button class="tab" role="tab" data-tab="next" aria-pressed="false">Prossimi allenamenti</button>
       <button class="tab" role="tab" data-tab="ext" aria-pressed="false">Attività esterne</button>
       <button class="tab" role="tab" data-tab="meas" aria-pressed="false">Misure</button>
+      <button class="tab" role="tab" data-tab="pain" aria-pressed="false">Dolori</button>
       <button class="tab" role="tab" data-tab="set" aria-pressed="false">Impostazioni</button>
       <button class="tab" role="tab" data-tab="guide" aria-pressed="false">Guida</button>
     </div>
@@ -499,9 +512,10 @@ small.comp{color:var(--accent);font-weight:600}
     <div class="pn-pane" data-pane="next" hidden><div id="next-body"></div></div>
     <div class="pn-pane" data-pane="ext" hidden><div id="ext-body"></div></div>
     <div class="pn-pane" data-pane="meas" hidden><div id="meas-body"></div></div>
+    <div class="pn-pane" data-pane="pain" hidden><div id="pain-body"></div></div>
     <div class="pn-pane settings" data-pane="set" hidden><div id="settings-body"></div></div>
     <div class="pn-pane" data-pane="guide" hidden>
-    <p class="ver">Schede Sala Fitness · versione 1.71 · in produzione dal 12/12/2026. Foto: <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">free-exercise-db</a> (pubblico dominio); dove la foto usa un attrezzo diverso dal tuo, la scheda indica come adattarlo. L’app si mette a schermo intero (senza le barre del browser e di Claude) al primo tocco sulla pagina, se il browser lo consente; il pulsante ✕ accanto a ⚙ serve per uscire, e ⛶ per rientrare. Nell’app installata, per chiuderla usa il gesto Indietro dalla pagina iniziale (l’icona ⏻ lo ricorda: Android non permette a un’app web di chiudersi da sola). Il simbolo ☀ accanto a ⚙ indica lo schermo tenuto acceso, ☾ che non lo è ancora (tocca la pagina). Il numero dopo il punto sale a ogni pubblicazione; le modifiche sono descritte nel registro della Documentazione.</p>
+    <p class="ver">Schede Sala Fitness · versione 1.72 · in produzione dal 13/12/2026. Foto: <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">free-exercise-db</a> (pubblico dominio); dove la foto usa un attrezzo diverso dal tuo, la scheda indica come adattarlo. L’app si mette a schermo intero (senza le barre del browser e di Claude) al primo tocco sulla pagina, se il browser lo consente; il pulsante ✕ accanto a ⚙ serve per uscire, e ⛶ per rientrare. Nell’app installata, per chiuderla usa il gesto Indietro dalla pagina iniziale (l’icona ⏻ lo ricorda: Android non permette a un’app web di chiudersi da sola). Il simbolo ☀ accanto a ⚙ indica lo schermo tenuto acceso, ☾ che non lo è ancora (tocca la pagina). Il numero dopo il punto sale a ogni pubblicazione; le modifiche sono descritte nel registro della Documentazione.</p>
     <details class="guide" id="guide">
       <summary>Istruzioni</summary>
       <h4>Scegliere l’allenamento</h4>
@@ -522,7 +536,8 @@ small.comp{color:var(--accent);font-weight:600}
         <li><b>+15″</b> allunga il timer, <b>Salta</b> chiude la pausa. <b>Esercizio prec.</b> torna indietro e ritrova le serie già fatte; <b>Esercizio succ.</b> passa avanti; se l’esercizio non è completato (anche a 0 serie) si apre una finestra che dice serie fatte e tempo trascorso: si salta solo con il pulsante centrale <i>Sì, salta l’esercizio</i>. Gli esercizi saltati restano nella riga <b>Saltati</b> (anche nella schermata finale): un tocco e ci torni. Il tasto (o il gesto) Indietro del telefono non cambia esercizio e non chiude la seduta: per tornare indietro usa <b>‹ Esercizio prec.</b> Il cerchio accetta solo tocchi fermi (uno scorrimento non conta) e un tocco entro 6″ dall’inizio della serie chiede conferma.</li>
         <li><b>Ordine</b>: prima i multiarticolari pesanti, poi gli altri multiarticolari, i complementari e infine elastici e core. Dentro questo ordine, gli esercizi con <b>bilanciere</b> e con <b>TRX</b> sono messi di seguito, così li monti una volta sola; il bilanciere va dal carico più alto al più basso, così carichi i dischi all’inizio e poi li togli.</li>
         <li><b>Schema</b>: il piano rispetta al massimo 12 serie efficaci per muscolo nella seduta; le pause dipendono dal tipo di esercizio (75″ multiarticolari pesanti, 60″ multiarticolari e complementari, 45″ elastici e core; tra due esercizi 45″ se lavorano muscoli diversi, altrimenti la stessa pausa delle serie; si possono rendere fisse in Impostazioni). Se avanza tempo, l’app aggiunge esercizi del gruppo complementare (es. Petto → Schiena), segnati “complemento”. Sotto ogni esercizio trovi la cadenza (discesa lenta) e quante ripetizioni lasciare di riserva.</li>
-        <li><b>Dolori</b>: durante il riposo dopo l’ultima serie, e a fine seduta, puoi annotare intensità (0–10) e descrizione, anche dettandola con il microfono della tastiera. A fine seduta l’app analizza i dolori e propone attenzioni, rimedi e variazioni; gli esercizi con dolore recente vengono proposti meno spesso (oltre 5/10 di fatto sospesi per 14 giorni). Il registro e le analisi sono in Impostazioni, in “Registro dolori”.</li>
+        <li><b>Dolori</b>: durante il riposo dopo l’ultima serie, e a fine seduta, puoi annotare intensità (0–10) e descrizione, anche dettandola con il microfono della tastiera. A fine seduta l’app analizza i dolori e propone attenzioni, rimedi e variazioni; gli esercizi con dolore recente vengono proposti meno spesso (oltre 5/10 di fatto sospesi per 14 giorni). Il registro e le analisi sono nella scheda <b>Dolori</b> del pannello ⚙.</li>
+        <li><b>Dolore fuori seduta</b> (scheda Dolori): in qualunque momento tocchi sulla mappa del corpo dove senti il dolore (davanti o dietro; il lato si ricava dal punto toccato), indichi intensità e descrizione (🎤 per dettare, se il telefono lo consente) e puoi segnare uno o più esercizi dell’ultima seduta (o di una delle precedenti) come possibile causa: per ognuno scegli <b>proponilo più di rado</b> (conta come fatto 21 giorni più tardi, va dopo gli esercizi senza problemi e non diventa principale fisso), <b>non proporlo più</b> (tra gli esclusi) o <b>solo nel registro</b>. Si annullano in Impostazioni.</li>
         <li><b>Saltare il riscaldamento</b>: nella schermata iniziale scegli <b>Inizia senza riscaldamento</b>, oppure durante il riscaldamento tocca <b>Salta il riscaldamento</b> per passare subito al primo esercizio. Per non farlo mai, imposta il riscaldamento su “Nessuno” in Impostazioni.</li>
         <li><b>Attrezzi della seduta</b>: prima del riscaldamento vedi gli attrezzi che userai. Tocca quelli che oggi non hai: gli esercizi che li richiedono vengono sostituiti con equivalenti che non li usano. Questa sostituzione <b>non toglie punti di score</b> e vale solo per la seduta in corso.</li>
         <li><b>⚙ Seduta</b> (in alto durante l’allenamento) riapre in qualsiasi momento le impostazioni della seduta: <b>luogo</b> (sala o corpo libero), <b>durata</b>, <b>livello</b> e <b>attrezzi</b>. Quanto hai già fatto resta salvato: cambiano solo gli esercizi ancora da fare, senza togliere punti di score. La durata vale per l’intera seduta: se passi da 45′ a 30′ dopo 4 esercizi, ne restano 4 invece di 8. Con <b>Torna all’allenamento</b> riprendi dall’esercizio e dalla serie in cui eri.</li>
@@ -623,6 +638,7 @@ small.comp{color:var(--accent);font-weight:600}
 
       <h4>Dolori: come registrarli e come leggerli</h4>
       <p>Dopo l’ultima serie di ogni esercizio, durante il riposo, e a fine seduta puoi annotare intensità (0–10) e descrizione. Per dettare usa il microfono della tastiera del telefono: la pagina non può registrare l’audio direttamente, la dettatura del telefono trascrive in testo. A fine seduta l’app analizza i dolori con Claude (o con regole di base se Claude non è disponibile) e propone attenzioni, rimedi e variazioni, che puoi applicare con un tocco.</p>
+      <p>Un dolore che compare più tardi (la sera, il giorno dopo) si registra nella scheda <b>Dolori</b> del pannello ⚙, toccando la zona sulla mappa del corpo. Se pensi che dipenda da un esercizio, segnalo come causa: con «più di rado» resta nel programma ma torna meno spesso, utile quando il fastidio è lieve e vuoi ridurre l’esposizione; con «non proporlo più» esce dalla rotazione. Ridurre o sospendere temporaneamente il movimento che provoca il dolore, mantenendo il resto dell’allenamento, è l’approccio del modello di monitoraggio del dolore.</p>
       <p>Le soglie seguono il modello di monitoraggio del dolore usato in riabilitazione (<a href="https://search.pedro.org.au/search-results/record-detail/18389" target="_blank" rel="noopener">Silbernagel e coll., 2007</a>; regole riassunte <a href="https://physicaltherapyfirst.com/blog/continued-sports-activity-using-a-pain-monitoring-model-during-rehabilitation-in-patients-with-achilles-tendinopathy/" target="_blank" rel="noopener">qui</a>): durante l’esercizio il dolore resta sotto 5/10; dopo può arrivare a 5 ma deve tornare normale entro la mattina dopo; dolore e rigidità non devono aumentare di settimana in settimana.</p>
       <div class="tw"><table>
         <tr><th>Intensità</th><th>Cosa fare</th></tr>
@@ -727,6 +743,9 @@ window.addEventListener('error', ev => diagErr('errore pagina', ev.error || ev.m
    "avvio pagina"). Ora ogni finestra aperta aggiunge un passo alla cronologia del browser:
    - Indietro chiude la scheda di dettaglio o il pannello;
    - durante la seduta Indietro non esce: avvisa di usare Chiudi.
+   v1.72 — Scheda «Dolori» nel pannello ⚙: dolore segnalabile in qualunque momento con la mappa del corpo
+   (davanti/dietro, lato dal punto toccato), intensità, descrizione dettabile (🎤); esercizi delle ultime sedute
+   segnabili come causa, con «proponi più di rado» (+21 giorni nella rotazione, mai principale fisso) o «non proporlo più».
    v1.71 — Progressi misurati: ripetizioni per serie registrate in seduta (proposta + correzione − / + nella pausa);
    in Andamento il grafico «Forza: 1RM stimato» (Epley) per esercizio; nuova scheda «Misure» (peso, vita, torace,
    spalle, braccio, coscia) con grafico, variazioni e promemoria dopo 28 giorni; fogli Forza e Misure nell'archivio Excel.
@@ -806,7 +825,7 @@ window.addEventListener('popstate', () => {
 
 window.addEventListener('unhandledrejection', ev => diagErr('promessa rifiutata', ev.reason));
 /* Versione dell'app: "1.N", con N = numero progressivo della pubblicazione; data = messa in produzione */
-const APP_VERSION = '1.71', APP_RELEASE = '2026-12-12';
+const APP_VERSION = '1.72', APP_RELEASE = '2026-12-13';
 /* v1.63 — APP INSTALLABILE (PWA). La stessa pagina gira su claude.ai e come app installata dal sito
    GitHub Pages (riconosciuta dal manifest nel <head>). Nell'app installata: niente account Claude
    (dati nel telefono, con backup in Impostazioni), funzionamento offline con il service worker sw.js,
@@ -1863,7 +1882,7 @@ function pickIds(gk, n, L) {
     // ordine di preferenza: 1) allenabile prima di in recupero; 1b) nessun dolore recente nella zona; 2) muscolo non ancora nel piano;
     // 3) più serie mancanti nella settimana (a blocchi di 2); 4) rotazione (fatto meno di recente); 5) ordine degli schemi
     const key = id => { const m = primaryOf(id) || id;
-      const dol = (painOf(id) || {}).lvl >= 3 || !!zonePainOf(id) ? 1 : 0;   // v1.47: zona dolente → dopo gli altri
+      const dol = (painOf(id) || {}).lvl >= 3 || !!zonePainOf(id) || isRare(id) ? 1 : 0;   // v1.47: zona dolente → dopo gli altri; v1.72: anche «più di rado»
       return [Math.max(tierOf(id), secTier(id) ? .5 : 0), dol, times[m] || 0, -Math.ceil(((m && need[m]) || 0) / 2), rk(id)]; };
     const better = (a, b) => { for (let k = 0; k < a.length; k++) if (a[k] !== b[k]) return a[k] < b[k]; return false; };
     while (out.length < n) {
@@ -2193,7 +2212,7 @@ function coreRemember(key, id) {
   diag('info', 'esercizio principale fissato', { key, id });
 }
 // l'esercizio fisso è utilizzabile oggi?
-const coreUsable = id => id && byId[id] && !isBanned(id) && allowed(id) && !painBlocked(id) && primLoad(id) < FATIGUED && secTier(id) < 2;
+const coreUsable = id => id && byId[id] && !isBanned(id) && !isRare(id) && allowed(id) && !painBlocked(id) && primLoad(id) < FATIGUED && secTier(id) < 2;
 
 /* v1.51 — PROGRESSIONE DEI CARICHI ("doppia progressione", opzione in Impostazioni).
    Dopo l'ultima serie di un esercizio con pesi l'app chiede se hai chiuso tutte le serie
@@ -2238,8 +2257,9 @@ let hist = { last:{}, sessions:[] };
 /* Impostazioni personali salvate insieme alla memoria:
    score  = punteggio per esercizio (parte da 10, −1 a ogni sostituzione)
    banned = esercizi da non proporre più
+   rare   = v1.72: esercizi da proporre più di rado { id: data della scelta }
    pause / rest / warm = tempi scelti nelle Impostazioni (secondi / minuti) */
-const PREF_DEFAULT = { t:0, score:{}, banned:[], pause:30, rest:45, warm:5, vol:2, wv:2, pmode:'auto', wgap:15,
+const PREF_DEFAULT = { t:0, score:{}, banned:[], rare:{}, pause:30, rest:45, warm:5, vol:2, wv:2, pmode:'auto', wgap:15,
   core:{ on:true, weeks:5, start:0, ids:{} },   // v1.51: esercizi principali fissi per blocchi di settimane
   prog:true,                                      // v1.51: proposta di aumento del carico
   vt:true, vn:true, ss:true };                    // v1.69: obiettivi a livelli · piano guidato dalle serie mancanti · superserie   // wgap: secondi per prepararsi tra due movimenti del riscaldamento   // pmode: 'auto' pause per tipo · 'fixed' pause fisse   // vol: 1 basso · 2 medio · 3 alto
@@ -2259,6 +2279,7 @@ const rk = id => lastDone(id) + (10 - scoreOf(id)) * 3 * 86400000 + penaltyOf(id
    - muscolo principale In recupero (20–50%) → +30 giorni, Affaticato (≥ 50%) → +60: si propongono solo se non c'è di meglio
    - dolore 6–10 negli ultimi 14 giorni → +60 giorni (di fatto non viene proposto)
    - dolore 3–5 negli ultimi 14 giorni → +7 giorni; stessa regola per le zone del corpo citate nel registro
+   - v1.72: esercizio segnato «più di rado» (scheda Dolori o Impostazioni) → +21 giorni, finché non lo togli
    PLAN_LOAD è il carico muscolare calcolato una volta sola mentre si costruisce un piano. */
 let PLAN_LOAD = null;
 const FATIGUED = .5;                       // carico residuo da cui un muscolo è "Affaticato"
@@ -2325,6 +2346,7 @@ function penaltyOf(id) {
   if (pain) p += pain.lvl >= 6 ? 60 * DAY : pain.lvl >= 3 ? 7 * DAY : 0;   // v1.47: anche il 3 (zona "attenzione")
   const zp = zonePainOf(id);
   if (zp) p += zp.lvl >= 6 ? 60 * DAY : 7 * DAY;                              // zona dolente caricata dall'esercizio
+  if (isRare(id)) p += RARE_DAYS * DAY;                                         // v1.72: «proponi più di rado»
   return p;
 }
 try { const h = JSON.parse(localStorage.getItem('gym-hist') || 'null'); if (h && h.last) hist = correggiStorico(h); } catch (e) {}
@@ -3100,6 +3122,7 @@ function renderSettings() {
   const range = (a, b, st) => Array.from({ length:(b - a) / st + 1 }, (_, i) => a + i * st);
   const low = EX.filter(e => scoreOf(e.id) < 10).sort((a, b) => scoreOf(b.id) - scoreOf(a.id) || a.n.localeCompare(b.n));
   const banned = P.banned.filter(id => byId[id]);
+  const rare = Object.keys(P.rare || {}).filter(id => byId[id] && !isBanned(id));
   // esercizi mai fatti finora (esclusi a parte), raggruppati per set
   const never = EX.filter(e => !lastDone(e.id) && !isBanned(e.id));
   const neverByG = GROUPS.filter(g => g.k !== 'misto').map(g => ({ g, ids: never.filter(e => e.g === g.k) })).filter(x => x.ids.length);
@@ -3137,11 +3160,14 @@ function renderSettings() {
     <h3>Esercizi esclusi</h3>
     ${banned.length ? `<ul class="set-list">${banned.map(id => `<li><span>${byId[id].n} <small>${G[byId[id].g].n}</small></span><button class="mini-btn" data-unban="${id}">Torna a proporlo</button></li>`).join('')}</ul>`
       : '<p class="empty">Nessun esercizio escluso.</p>'}
+    <h3>Esercizi proposti più di rado</h3>
+    ${rare.length ? `<ul class="set-list">${rare.map(id => `<li><span>${byId[id].n} <small>${G[byId[id].g].n} · dal ${fmtDate(P.rare[id])}</small></span><span><button class="mini-btn quiet" data-unrare="${id}">Normale</button> <button class="mini-btn" data-rareban="${id}">Escludi</button></span></li>`).join('')}</ul>`
+      : '<p class="empty">Nessuno. Si impostano dalla scheda Dolori, segnando un esercizio come possibile causa.</p>'}
     <h3>Esercizi con score sotto 10</h3>
     ${low.length ? `<ul class="set-list">${low.map(e => `<li><span><b class="score s${scoreOf(e.id)}">${scoreOf(e.id)}</b> ${e.n} <small>${G[e.g].n}</small></span><button class="mini-btn quiet" data-rescore="${e.id}">Riporta a 10</button></li>`).join('')}</ul>`
       : '<p class="empty">Tutti gli esercizi hanno score 10.</p>'}
-    <h3>Registro dolori</h3>
-    <div id="painlog"></div>
+    <h3>Dolori</h3>
+    <div class="row"><span class="hint">Segnalazione, mappa del corpo e registro sono nella scheda Dolori.</span><button class="mini-btn" type="button" id="set-gopain">Apri Dolori</button></div>
     <h3>Diagnostica</h3>
     <div id="diagbox"></div>
     ${accountHtml()}
@@ -3157,7 +3183,10 @@ function renderSettings() {
     <h3>Esercizi ancora da fare <small class="cnt">${never.length} di ${EX.length - banned.length}</small></h3>
     ${never.length ? neverByG.map(x => `<div class="never"><b>${x.g.n}</b> <span>${x.ids.map(e => `<a href="#${e.id}" data-goto="${e.g}">${e.n}</a>`).join(' · ')}</span></div>`).join('')
       : '<p class="empty">Li hai già fatti tutti almeno una volta.</p>'}`;
-  renderPainLog();
+  // v1.72: dolori nella loro scheda; esercizi più rari
+  el.querySelector('#set-gopain').onclick = () => { Panel.tab = 'pain'; Panel.show(); Panel.el.scrollTop = 0; };
+  el.querySelectorAll('[data-unrare]').forEach(b => b.onclick = () => { setRare(b.dataset.unrare, false); renderSettings(); });
+  el.querySelectorAll('[data-rareban]').forEach(b => b.onclick = () => { delete P.rare[b.dataset.rareban]; banExercise(b.dataset.rareban); });
   // v1.51: opzioni della progressione
   const sc = el.querySelector('#set-core'), sw = el.querySelector('#set-coreweeks'), sp = el.querySelector('#set-prog'), sr = el.querySelector('#set-corereset');
   if (sc) sc.onchange = () => { P.core.on = sc.value === '1'; savePrefs(); renderSettings(); renderPick(true); };
@@ -3224,12 +3253,13 @@ function exportXlsx() {
   const exs = EX.map(e => ({
     Esercizio:e.n, Gruppo:G[e.g].n, Attrezzi:e.eq, Muscoli:e.mu, Livelli:levelsOf(e.id).map(l => LVN[l]).join(', '),
     'Volte fatto':count[e.id] || 0, 'Ultima volta':lastDone(e.id) ? d(lastDone(e.id)) : '',
-    'Ultimo peso':lastWeight(e.id), Score:scoreOf(e.id), Escluso:isBanned(e.id) ? 'sì' : '',
+    'Ultimo peso':lastWeight(e.id), Score:scoreOf(e.id), Escluso:isBanned(e.id) ? 'sì' : '', 'Più di rado':isRare(e.id) ? 'sì' : '',
   })).sort((a, b) => b['Volte fatto'] - a['Volte fatto'] || a.Gruppo.localeCompare(b.Gruppo));
   const P = prefs();
   const sets = [
     { Voce:'Riscaldamento (minuti)', Valore:P.warm }, { Voce:'Pausa tra le serie (secondi)', Valore:P.pause },
     { Voce:'Riposo tra esercizi (secondi)', Valore:P.rest }, { Voce:'Esercizi esclusi', Valore:P.banned.map(id => byId[id] ? byId[id].n : id).join(', ') },
+    { Voce:'Esercizi proposti più di rado', Valore:Object.keys(P.rare || {}).map(id => byId[id] ? byId[id].n : id).join(', ') },
     { Voce:'Esportato il', Valore:new Date() },
   ];
   const wb = XLSX.utils.book_new();
@@ -3414,7 +3444,7 @@ function bindPainForms(root, sid, onSaved) {
 /* Analisi locale (senza Claude), stessa forma della risposta di Claude */
 function ruleAnalysis(entries) {
   const max = Math.max(0, ...entries.map(p => +p.lvl || 0));
-  const variazioni = entries.filter(p => p.lvl >= 3).map(p => {
+  const variazioni = entries.filter(p => p.lvl >= 3 && p.id && byId[p.id]).map(p => {
     const alt = alternatives(p.id, [], byId[p.id].g, cur.l)[0];
     return p.lvl >= 6
       ? { id:p.id, azione:'sostituisci', alternativa:alt || null, dettaglio:'Dolore oltre 5/10: sospendilo e usa un esercizio che non lo provochi.' }
@@ -3512,13 +3542,206 @@ function renderDiag() {
 function renderPainLog() {
   const el = document.getElementById('painlog'); if (!el) return;
   const rows = (hist.pain || []).slice(0, 40), lastAi = (hist.painAi || [])[0];
-  el.innerHTML = `${rows.length ? `<ul class="set-list">${rows.map(p => `<li><span><b class="pb pb-${painClass(p.lvl)}">${p.lvl}/10</b> ${esc(byId[p.id] ? byId[p.id].n : p.id)}${p.zones && p.zones.length ? ` · <b>${esc(zonesTxt(p))}</b>` : ''} <small>${fmtDate(p.t)} ${clockOf(p.t)}</small>${p.txt ? `<br><small>${esc(p.txt)}</small>` : ''}</span></li>`).join('')}</ul>`
-      : '<p class="empty">Nessun dolore registrato. Dopo ogni esercizio, durante il riposo, trovi il modulo per annotarlo.</p>'}
+  el.innerHTML = `${rows.length ? `<ul class="set-list">${rows.map(p => `<li><span><b class="pb pb-${painClass(p.lvl)}">${p.lvl}/10</b> ${p.id ? esc(byId[p.id] ? byId[p.id].n : p.id) : '<i>senza esercizio</i>'}${p.sid === 'fuori' ? ' <small>· segnalato fuori seduta</small>' : ''}${p.zones && p.zones.length ? ` · <b>${esc(zonesTxt(p))}</b>` : ''} <small>${fmtDate(p.t)} ${clockOf(p.t)}</small>${p.txt ? `<br><small>${esc(p.txt)}</small>` : ''}</span></li>`).join('')}</ul>`
+      : '<p class="empty">Nessun dolore registrato. Puoi segnalarlo qui sopra in qualunque momento, oppure in seduta durante il riposo dopo un esercizio.</p>'}
     ${rows.length ? '<div class="bk"><button class="btn" id="pl-ai" type="button">Analizza gli ultimi 30 giorni</button></div>' : ''}
     <div id="pl-ai-box">${lastAi ? `<p class="hint">Ultima analisi: ${fmtDate(lastAi.t)} ${clockOf(lastAi.t)}</p>${aiHtml(lastAi)}` : ''}</div>`;
   bindAi(el);
   const b = el.querySelector('#pl-ai');
   if (b) b.onclick = () => runAnalysis(el.querySelector('#pl-ai-box'), (hist.pain || []).filter(p => Date.now() - p.t < 30 * 86400000), [], 'all');
+}
+
+/* =========================================================
+   4c) v1.72 — SCHEDA «DOLORI» DEL PANNELLO ⚙
+   Un dolore si può segnalare in qualunque momento, anche lontano dalla seduta:
+   - zona scelta toccando la MAPPA DEL CORPO (davanti / dietro); il lato si ricava dal punto toccato
+     (davanti la metà sinistra del disegno è il lato destro della persona, dietro il contrario);
+     in alternativa l'elenco delle zone;
+   - intensità 0–10 e descrizione, dettabile con il pulsante 🎤 (riconoscimento vocale del browser,
+     se disponibile) o con il microfono della tastiera;
+   - POSSIBILE CAUSA: gli esercizi dell'ultima seduta (o di una delle 5 precedenti) si possono segnare
+     come causa; per ognuno: solo nel registro, «proponi più di rado» o «non proporlo più».
+   Effetti sulla rotazione:
+   - ogni esercizio segnato come causa riceve una voce del registro, quindi valgono le regole già
+     esistenti (dolore 3–5 → proposto dopo gli altri per 14 giorni; 6–10 → non proposto per 14 giorni);
+   - «più di rado» (prefs.rare) è permanente finché non lo togli: +21 giorni di "anzianità" nella
+     rotazione, nel Misto va dopo gli esercizi senza problemi e non diventa esercizio principale fisso;
+   - «non proporlo più» usa l'elenco degli esclusi (prefs.banned), come il pulsante sulla scheda.
+   Senza esercizi segnati la voce resta legata solo alla zona (gli esercizi che caricano la zona
+   vanno dopo gli altri per 14 giorni, come per le voci registrate in seduta).
+   ========================================================= */
+const RARE_DAYS = 21;
+const isRare = id => !!(prefs().rare || {})[id];
+// Zone della mappa: forme del lato sinistro del disegno (specchiate sull'altro lato); c:1 = forma centrale
+const PZ_FRONT = [
+  { k:'collo', c:1, s:'<path d="M92,52 L100,57 L108,52 L108,66 L100,68 L92,66 Z"/>' },
+  { k:'spalla', s:'<ellipse cx="57" cy="86" rx="11" ry="15" transform="rotate(18 57 86)"/>' },
+  { k:'petto', s:'<path d="M98,80 C86,76 70,78 62,90 C60,102 66,114 80,118 C90,119 96,116 98,112 Z"/>' },
+  { k:'bicipite', s:'<ellipse cx="44" cy="120" rx="7.5" ry="19" transform="rotate(12 44 120)"/>' },
+  { k:'avambraccio', s:'<ellipse cx="38" cy="190" rx="6.5" ry="22" transform="rotate(4 38 190)"/>' },
+  { k:'gomito', s:'<circle cx="39" cy="153" r="8"/>' },
+  { k:'polso', s:'<ellipse cx="36" cy="230" rx="8" ry="13"/>' },
+  { k:'addome', c:1, s:'<rect x="87" y="122" width="26" height="90" rx="9"/>' },
+  { k:'fianco', s:'<path d="M84,124 L70,128 C66,150 66,178 72,204 L84,208 Z"/>' },
+  { k:'anca', s:'<path d="M85,216 L72,214 C74,226 80,234 90,242 L95,236 Z"/>' },
+  { k:'coscia', s:'<ellipse cx="80" cy="282" rx="11" ry="34" transform="rotate(-3 80 282)"/>' },
+  { k:'interno', s:'<ellipse cx="92" cy="266" rx="4.5" ry="18" transform="rotate(-6 92 266)"/>' },
+  { k:'ginocchio', s:'<circle cx="85" cy="333" r="9"/>' },
+  { k:'stinco', s:'<ellipse cx="83" cy="375" rx="6" ry="24" transform="rotate(-3 83 375)"/>' },
+  { k:'caviglia', s:'<ellipse cx="85" cy="424" rx="10" ry="8"/>' },
+];
+const PZ_BACK = [
+  { k:'collo', c:1, s:'<path d="M92,50 L108,50 L108,60 L100,57 L92,60 Z"/>' },
+  { k:'schiena', c:1, s:'<path d="M100,58 L74,72 L86,82 L100,142 L114,82 L126,72 Z"/>' },
+  { k:'schiena', s:'<path d="M84,124 C76,120 68,114 62,106 C60,132 64,162 76,170 L92,168 C91,150 89,136 84,124 Z"/>' },
+  { k:'spalla', s:'<ellipse cx="57" cy="86" rx="11" ry="15" transform="rotate(18 57 86)"/>' },
+  { k:'tricipite', s:'<ellipse cx="44" cy="120" rx="7.5" ry="19" transform="rotate(12 44 120)"/>' },
+  { k:'avambraccio', s:'<ellipse cx="38" cy="190" rx="6.5" ry="22" transform="rotate(4 38 190)"/>' },
+  { k:'gomito', s:'<circle cx="39" cy="153" r="8"/>' },
+  { k:'polso', s:'<ellipse cx="36" cy="230" rx="8" ry="13"/>' },
+  { k:'lombare', c:1, s:'<rect x="84" y="172" width="32" height="42" rx="8"/>' },
+  { k:'gluteo', s:'<ellipse cx="82" cy="250" rx="16" ry="17"/>' },
+  { k:'femorali', s:'<ellipse cx="81" cy="294" rx="10.5" ry="30" transform="rotate(-3 81 294)"/>' },
+  { k:'ginocchio', s:'<circle cx="85" cy="333" r="9"/>' },
+  { k:'polpaccio', s:'<ellipse cx="83" cy="364" rx="9" ry="24" transform="rotate(-3 83 364)"/>' },
+  { k:'achille', s:'<ellipse cx="85" cy="403" rx="4.5" ry="10"/>' },
+  { k:'caviglia', s:'<ellipse cx="85" cy="424" rx="10" ry="8"/>' },
+];
+const PT = { sel:new Set(), view:'front', ses:0, rec:null };   // stato del modulo: zone scelte ("zona|lato"), vista, seduta
+// disegno della mappa: ogni forma porta zona e lato (davanti: metà sinistra = lato destro della persona)
+function painMapSvg(view) {
+  const shapes = view === 'front' ? PZ_FRONT : PZ_BACK;
+  const near = view === 'front' ? 'dx' : 'sx', far = near === 'dx' ? 'sx' : 'dx';
+  const g = (x, sd) => `<g class="pzm" data-pzm="${x.k}|${sd}" tabindex="0" role="button" aria-label="${PZK[x.k].n}${sd ? ' ' + SIDES[sd] : ''}"><title>${PZK[x.k].n}${sd ? ' · ' + SIDES[sd] : ''}</title>${x.s}</g>`;
+  const one = shapes.filter(x => !x.c).map(x => g(x, near)).join('');
+  const oth = shapes.filter(x => !x.c).map(x => g(x, far)).join('');
+  return `<svg viewBox="0 0 200 440" role="group" aria-label="Mappa del corpo, ${view === 'front' ? 'davanti' : 'dietro'}">${SIL}
+    ${shapes.filter(x => x.c).map(x => g(x, '')).join('')}${one}<g transform="translate(200 0) scale(-1 1)">${oth}</g>
+    <text x="14" y="16" class="pz-side">${view === 'front' ? 'DX' : 'SX'}</text><text x="186" y="16" class="pz-side" text-anchor="end">${view === 'front' ? 'SX' : 'DX'}</text></svg>`;
+}
+// zone e lato della selezione: { zones:[k…], side:'dx'|'sx'|'ambo'|'' }
+function ptZones() {
+  const zones = [...new Set([...PT.sel].map(x => x.split('|')[0]))];
+  const sides = new Set([...PT.sel].map(x => x.split('|')[1]).filter(Boolean));
+  return { zones, side: sides.size > 1 || sides.has('ambo') ? 'ambo' : [...sides][0] || '' };
+}
+// muscoli toccati dalle zone scelte (per segnalare gli esercizi che caricano la zona)
+const ptMuscles = () => new Set(ptZones().zones.flatMap(k => PZK[k] ? PZK[k].m : []));
+// sedute recenti con esercizi (l'ultima per prima)
+const recentSessions = () => (hist.sessions || []).filter(s => (s.ids || []).some(id => byId[id])).slice(0, 6);
+// applica la scelta su un esercizio segnato come causa
+function applyExAction(id, act) {
+  const P = prefs(); if (!P.rare) P.rare = {};
+  if (act === 'ban') {
+    delete P.rare[id];
+    if (!isBanned(id)) P.banned.push(id);
+    const idx = (curPlan || []).findIndex(x => x.id === id);
+    if (idx >= 0 && !swapStep(curPlan, idx, false, cur.l)) curPlan.splice(idx, 1);
+  } else if (act === 'rare') P.rare[id] = Date.now();
+}
+function setRare(id, on) {
+  const P = prefs(); if (!P.rare) P.rare = {};
+  if (on) P.rare[id] = Date.now(); else delete P.rare[id];
+  savePrefs(); getPlan(true); renderPick(true); renderCards();
+}
+function renderPainTab() {
+  const el = document.getElementById('pain-body'); if (!el) return;
+  const ss = recentSessions(); if (PT.ses >= ss.length) PT.ses = 0;
+  const S = ss[PT.ses];
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  el.innerHTML = `
+    <h3>Segnala un dolore</h3>
+    <p class="hint">In qualunque momento, anche lontano dall’allenamento. Tocca sulla figura dove senti il dolore (anche più punti): il lato si capisce dal punto toccato.</p>
+    <div class="pz-view" role="group" aria-label="Vista"><button class="chip" type="button" data-pzv="front" aria-pressed="${PT.view === 'front'}">Davanti</button><button class="chip" type="button" data-pzv="back" aria-pressed="${PT.view === 'back'}">Dietro</button></div>
+    <div class="pz-map">${painMapSvg(PT.view)}</div>
+    <p class="pz-sel" id="pz-sel" aria-live="polite"></p>
+    <details class="pz-list"><summary>Oppure scegli dall’elenco delle zone</summary>
+      <div class="pz-row">${PZ.map(z => `<button type="button" class="chip pz" data-pzl="${z.k}" aria-pressed="false">${z.n}</button>`).join('')}</div></details>
+    <label for="pt-lv">Intensità (0 = nessuno, 10 = massimo)<select id="pt-lv" class="wt-in">${Array.from({ length:11 }, (_, i) => `<option value="${i}">${i}</option>`).join('')}</select></label>
+    <label for="pt-tx">Come e quando (facoltativo)<textarea id="pt-tx" class="wt-in" rows="2" placeholder="es. fitta davanti alla spalla quando alzo il braccio, da ieri sera"></textarea></label>
+    <div class="row">${SR ? '<button class="btn" type="button" id="pt-mic" aria-pressed="false">🎤 Detta</button>' : ''}<span class="hint">${SR ? 'oppure usa' : 'Per dettare usa'} il microfono 🎤 della tastiera del telefono.</span></div>
+    <h3>Possibile causa</h3>
+    ${S ? `<p class="hint">Segna gli esercizi che pensi abbiano causato il dolore e scegli cosa fare. Quelli che caricano la zona scelta sono indicati.</p>
+      ${ss.length > 1 ? `<label for="pt-ses">Seduta<select id="pt-ses" class="wt-in">${ss.map((s, i) => `<option value="${i}"${i === PT.ses ? ' selected' : ''}>${i ? '' : 'Ultima · '}${fmtDate(s.t)} ${clockOf(s.t)} · ${esc(groupName(s.g))}</option>`).join('')}</select></label>` : `<p class="hint">Ultima seduta: ${fmtDate(S.t)} ${clockOf(S.t)} · ${esc(groupName(S.g))}</p>`}
+      <ul class="pt-ex">${[...new Set(S.ids)].filter(id => byId[id]).map(id => `<li data-ptex="${id}">
+        <label class="pt-chk"><input type="checkbox" data-ptc="${id}"> <span>${esc(byId[id].n)}<small class="pt-zone" hidden> · carica la zona</small>${isBanned(id) ? ' <small>· già escluso</small>' : isRare(id) ? ' <small>· già più raro</small>' : ''}</span></label>
+        <select class="wt-in" data-pta="${id}" hidden aria-label="Cosa fare con ${esc(byId[id].n)}">
+          <option value="rare" selected>Proponilo più di rado</option><option value="ban">Non proporlo più</option><option value="log">Solo nel registro</option></select></li>`).join('')}</ul>`
+      : '<p class="empty">Nessuna seduta registrata: il dolore resterà legato solo alla zona.</p>'}
+    <div class="row"><button class="btn primary" type="button" id="pt-save">Salva nel registro</button><span class="pf-ok" id="pt-ok" aria-live="polite"></span></div>
+    <p class="hint"><b>Effetti.</b> Un esercizio segnato come causa entra nel registro con l’intensità indicata: con 3–5 viene proposto dopo gli altri per 14 giorni, con 6–10 non viene proposto per 14 giorni. <b>Più di rado</b>: resta finché non lo togli; nella rotazione conta come fatto ${RARE_DAYS} giorni più tardi, va dopo gli esercizi senza problemi e non diventa esercizio principale fisso. <b>Non proporlo più</b>: va tra gli esclusi. Entrambi si annullano in ⚙ Impostazioni. Senza esercizi segnati, per 14 giorni vanno dopo gli altri gli esercizi che caricano la zona.</p>
+    <p class="note pn">Rivolgiti subito al medico per dolore acuto o improvviso, gonfiore, formicolio, perdita di forza o dolore notturno.</p>
+    <h3>Registro dolori</h3>
+    <div id="painlog"></div>`;
+  // --- mappa: tocco = aggiunge o toglie la zona con il suo lato ---
+  const sync = () => {
+    el.querySelectorAll('[data-pzm]').forEach(g => g.classList.toggle('on', PT.sel.has(g.dataset.pzm)));
+    const { zones } = ptZones();
+    el.querySelectorAll('[data-pzl]').forEach(b => b.setAttribute('aria-pressed', zones.includes(b.dataset.pzl)));
+    const txt = zones.map(k => { const sd = [...PT.sel].filter(x => x.startsWith(k + '|')).map(x => x.split('|')[1]).filter(Boolean);
+      return PZK[k].n + (sd.length > 1 ? ' (entrambi i lati)' : sd.length ? ` (${SIDES[sd[0]]})` : ''); });
+    el.querySelector('#pz-sel').innerHTML = txt.length ? `<b>Zona:</b> ${esc(txt.join(', '))} <button class="mini-btn quiet" type="button" id="pz-clear">Azzera</button>` : 'Nessuna zona scelta.';
+    const c = el.querySelector('#pz-clear'); if (c) c.onclick = () => { PT.sel.clear(); sync(); };
+    const ms = ptMuscles();
+    el.querySelectorAll('[data-ptex]').forEach(li => { const mu = musclesOf(li.dataset.ptex);
+      li.querySelector('.pt-zone').hidden = !Object.keys(mu).some(m => ms.has(m)); });
+  };
+  const tog = key => { PT.sel.has(key) ? PT.sel.delete(key) : PT.sel.add(key); sync(); };
+  el.querySelectorAll('[data-pzm]').forEach(g => {
+    g.onclick = () => tog(g.dataset.pzm);
+    g.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); tog(g.dataset.pzm); } };
+  });
+  el.querySelectorAll('[data-pzl]').forEach(b => b.onclick = () => {
+    const k = b.dataset.pzl, has = [...PT.sel].filter(x => x.startsWith(k + '|'));
+    if (has.length) has.forEach(x => PT.sel.delete(x)); else PT.sel.add(k + '|');
+    sync();
+  });
+  el.querySelectorAll('[data-pzv]').forEach(b => b.onclick = () => { PT.view = b.dataset.pzv; keepForm(); renderPainTab(); });
+  // --- campi del modulo: restano compilati se si cambia vista o seduta ---
+  const lv = el.querySelector('#pt-lv'), tx = el.querySelector('#pt-tx');
+  if (PT.form) { lv.value = PT.form.lv; tx.value = PT.form.tx; PT.form = null; }
+  function keepForm() { PT.form = { lv:lv.value, tx:tx.value }; }
+  const sesSel = el.querySelector('#pt-ses');
+  if (sesSel) sesSel.onchange = () => { PT.ses = +sesSel.value; keepForm(); renderPainTab(); };
+  el.querySelectorAll('[data-ptc]').forEach(c => c.onchange = () => { el.querySelector(`[data-pta="${c.dataset.ptc}"]`).hidden = !c.checked; });
+  // --- dettatura con il riconoscimento vocale del browser (se c'è): il testo si aggiunge alla descrizione ---
+  const mic = el.querySelector('#pt-mic');
+  if (mic) mic.onclick = () => {
+    if (PT.rec) { try { PT.rec.stop(); } catch (e) {} return; }
+    let r; try { r = new SR(); } catch (e) { toast('Dettatura non disponibile: usa il microfono della tastiera'); return; }
+    r.lang = 'it-IT'; r.interimResults = false; r.maxAlternatives = 1;
+    const base = tx.value.trim();
+    r.onresult = ev => { const t = [...ev.results].map(x => x[0].transcript).join(' ').trim();
+      tx.value = (base ? base + ' ' : '') + t;
+      // le zone citate a voce si aggiungono alla selezione (se non ne hai già scelte)
+      if (!PT.sel.size) for (const [, ms] of painZonesOf(t)) { const z = PZ.find(p => p.m.some(m => ms.includes(m))); if (z) PT.sel.add(z.k + '|'); }
+      sync(); };
+    r.onerror = ev => toast(ev.error === 'not-allowed' || ev.error === 'service-not-allowed'
+      ? 'Microfono non consentito qui: usa il microfono della tastiera' : 'Dettatura interrotta: riprova o usa la tastiera');
+    r.onend = () => { PT.rec = null; mic.setAttribute('aria-pressed', 'false'); mic.textContent = '🎤 Detta'; };
+    PT.rec = r; mic.setAttribute('aria-pressed', 'true'); mic.textContent = '■ Fine dettatura';
+    try { r.start(); } catch (e) { PT.rec = null; toast('Dettatura non disponibile: usa il microfono della tastiera'); }
+  };
+  // --- salvataggio ---
+  el.querySelector('#pt-save').onclick = () => {
+    const ok = el.querySelector('#pt-ok'), lvl = +lv.value, txt = tx.value.trim();
+    const { zones, side } = ptZones();
+    if (!zones.length) { ok.textContent = 'Tocca sulla figura la zona dove senti il dolore.'; return; }
+    if (!lvl) { ok.textContent = 'Indica l’intensità (da 1 a 10).'; return; }
+    const causes = [...el.querySelectorAll('[data-ptc]:checked')].map(c => ({ id:c.dataset.ptc, act:el.querySelector(`[data-pta="${c.dataset.ptc}"]`).value }));
+    const t = Date.now(), base = { t, sid:'fuori', lvl, txt, zones, ...(side ? { side } : {}), ...(S && causes.length ? { ses:S.t } : {}) };
+    const add = causes.length ? causes.map(c => ({ ...base, id:c.id })) : [{ ...base, id:null }];
+    hist.pain = [...add, ...(hist.pain || [])].slice(0, 300);
+    causes.forEach(c => applyExAction(c.id, c.act));
+    savePrefs();   // salva anche il registro
+    const nR = causes.filter(c => c.act === 'rare').length, nB = causes.filter(c => c.act === 'ban').length;
+    diag('info', 'dolore fuori seduta', { zones, lvl, causes });
+    toast(`Dolore registrato${nR ? ` · ${nR} più di rado` : ''}${nB ? ` · ${nB} escluso${nB > 1 ? 'i' : ''}` : ''}`);
+    PT.sel.clear(); PT.form = null;
+    getPlan(true); renderPick(true); renderCards(); renderPainTab();
+  };
+  sync();
+  renderPainLog();
 }
 
 /* =========================================================
@@ -4523,6 +4746,7 @@ const Panel = {
   close(fromBack) {
     if (!this.el.hidden && !fromBack) Back.release('panel');
     this.el.hidden = true; if (Player.el.hidden) document.body.style.overflow = '';
+    if (PT.rec) { try { PT.rec.stop(); } catch (e) {} }   // v1.72: dettatura in corso nella scheda Dolori
   },
   show() {
     this.el.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === this.tab));
@@ -4532,6 +4756,7 @@ const Panel = {
     if (this.tab === 'set') safely('impostazioni', renderSettings);
     if (this.tab === 'ext') safely('attività esterne', renderExt);
     if (this.tab === 'meas') safely('misure', renderMeas);
+    if (this.tab === 'pain') safely('dolori', renderPainTab);
   },
 };
 document.getElementById('pn-open').onclick = () => Panel.open();
